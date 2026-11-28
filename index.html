@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="home" data-dark="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Aplikasi Latihan Soal Mandiri Jenjang SD - SMP | Bu Guru Isma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-scale: 1;
+      /* Palet 1: BERANDA (Signature Deep Navy) */
+      --primary: #0F2B46;
+      --primary-hover: #173D61;
+      --primary-soft: #E8EEF5;
+      --bg: #F8F6F1;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F0E8;
+      --accent: #E5A93C;
+      --accent-text: #7A5208;
+      --secondary: #D96B43;
+      --text: #0F2B46;
+      --text-muted: #526477;
+      --border: #E4DFD5;
+      --success: #1F8A5B;
+      --success-bg: #EAF7F0;
+      --danger: #C94A4A;
+      --danger-bg: #FDECEC;
+      --highlight-bg: #FFF8EB;
+      --highlight-border: #E5A93C;
+    }
+
+    /* Palet 2: JENJANG SD (Warm Terracotta) */
+    html[data-theme="sd"] {
+      --primary: #B84E39;
+      --primary-hover: #9E3F2C;
+      --primary-soft: #FCEEEB;
+      --bg: #FDF7F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F9EFEA;
+      --accent: #E8A838;
+      --accent-text: #7A4F06;
+      --secondary: #0F2B46;
+      --text: #1E293B;
+      --text-muted: #645550;
+      --border: #EEDBD3;
+    }
+
+    /* Palet 3: JENJANG SMP (Deep Indigo Slate) */
+    html[data-theme="smp"] {
+      --primary: #2E2A64;
+      --primary-hover: #231F4F;
+      --primary-soft: #ECEBFA;
+      --bg: #F2F5FA;
+      --surface: #FFFFFF;
+      --surface-alt: #E9EFF8;
+      --accent: #0369A1;
+      --accent-text: #075985;
+      --secondary: #6366F1;
+      --text: #131E33;
+      --text-muted: #52617A;
+      --border: #DCE4F0;
+    }
+
+    /* MODE MALAM RAMAH MATA (Midnight Navy) */
+    html[data-dark="true"] {
+      --bg: #0B1622;
+      --surface: #132234;
+      --surface-alt: #1A2D44;
+      --text: #EEF3F8;
+      --text-muted: #9DB1C6;
+      --border: #243952;
+      --primary-soft: #1C314A;
+      --success: #34D399;
+      --success-bg: rgba(31, 138, 91, 0.22);
+      --danger: #F87171;
+      --danger-bg: rgba(201, 74, 74, 0.22);
+      --highlight-bg: rgba(229, 169, 60, 0.14);
+      --highlight-border: #E5A93C;
+      --accent-text: #FCD34D;
+    }
+
+    html[data-dark="true"][data-theme="sd"] {
+      --primary: #C85A44;
+      --primary-hover: #D66B55;
+    }
+
+    html[data-dark="true"][data-theme="smp"] {
+      --primary: #433D8B;
+      --primary-hover: #534CA8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .scalable-text {
+      font-size: calc(1rem * var(--font-scale));
+      line-height: 1.65;
+    }
+
+    .app-header {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transition: background-color 0.3s ease;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      box-shadow: 0 2px 10px rgba(15, 43, 70, 0.04);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .card-alt {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      font-weight: 600;
+      border-radius: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .badge-soft {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+    html[data-dark="true"] .badge-soft {
+      color: #93C5FD;
+    }
+
+    /* Styling konten HTML di dalam Ringkasan Materi & Pembahasan */
+    .rich-content p {
+      margin-bottom: 0.7rem;
+    }
+    .rich-content p:last-child {
+      margin-bottom: 0;
+    }
+    .rich-content ul, .rich-content ol {
+      margin: 0.5rem 0 0.85rem 1.25rem;
+      padding: 0;
+    }
+    .rich-content ul {
+      list-style-type: disc;
+    }
+    .rich-content ol {
+      list-style-type: decimal;
+    }
+    .rich-content li {
+      margin-bottom: 0.35rem;
+    }
+    .rich-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.9em;
+      overflow: hidden;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+    }
+    .rich-content th {
+      background-color: var(--primary-soft);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .rich-content td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .rich-content tr:last-child td {
+      border-bottom: none;
+    }
+    .formula-box {
+      background-color: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 0.65rem;
+      font-weight: 700;
+      margin: 0.85rem 0;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    /* Media & Lightbox Zoom */
+    .media-figure {
+      margin: 0.85rem 0;
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      background-color: #FFFFFF;
+      padding: 0.65rem;
+      overflow: hidden;
+    }
+    html[data-dark="true"] .media-figure {
+      background-color: #F8FAFC;
+    }
+    .zoomable-media {
+      cursor: zoom-in;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoomable-media img {
+      max-width: 100%;
+      max-height: 300px;
+      width: auto;
+      height: auto;
+      border-radius: 0.5rem;
+      object-fit: contain;
+    }
+    .zoomable-media svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 0.4rem;
+      bottom: 0.4rem;
+      background: rgba(15, 43, 70, 0.78);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .media-caption {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: #475569;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Opsi Jawaban */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(15, 43, 70, 0.12);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+
+    /* Highlight Box (Trik Menjawab / Konsep Kunci / Kata Kunci) */
+    .highlight-box {
+      background-color: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-left: 4px solid var(--highlight-border);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+    }
+
+    /* Navigasi Bawah Mobile */
+    .mobile-nav {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .nav-tab-active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    html[data-dark="true"] .nav-tab-active {
+      color: #FCD34D;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-24 sm:pb-10">
+
+  <!-- HEADER UTAMA -->
+  <header class="app-header sticky top-0 z-40 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button onclick="Engine.goHome()" class="flex items-center gap-3 text-left min-w-0 group focus:outline-none">
+        <div id="header-logo-wrap" class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm border border-white/40 overflow-hidden">
+          <!-- Logo dirender otomatis dari APP_CONFIG -->
+        </div>
+        <div class="min-w-0">
+          <div id="header-brand-sub" class="text-[11px] font-semibold tracking-wide text-amber-300 truncate">
+            Powered by Bu Guru Isma - Guru Sahabat Digital
+          </div>
+          <h1 id="header-app-title" class="text-sm sm:text-base font-extrabold leading-tight truncate text-white">
+            APLIKASI LATIHAN SOAL MANDIRI JENJANG SD - SMP
+          </h1>
+        </div>
+      </button>
+
+      <!-- Kontrol Aksesibilitas (Ukuran Huruf & Mode Malam) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="Engine.changeFont(-0.08)" title="Perkecil huruf" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center justify-center transition">
+          A-
+        </button>
+        <button onclick="Engine.changeFont(0.08)" title="Perbesar huruf" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center justify-center transition">
+          A+
+        </button>
+        <button id="dark-toggle-btn" onclick="Engine.toggleDark()" title="Mode Malam Ramah Mata" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white text-sm flex items-center justify-center transition">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main id="app-root" class="max-w-4xl mx-auto px-4 pt-5 pb-8">
+    <!-- Dirender oleh Engine -->
+  </main>
+
+  <!-- NAVIGASI BAWAH KHUSUS LAYAR HP (Muncul saat di dalam mapel) -->
+  <nav id="mobile-bottom-nav" class="mobile-nav fixed bottom-0 left-0 right-0 z-40 sm:hidden hidden shadow-lg">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="Engine.switchTab('latihan')" data-nav="latihan" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
+        <span class="text-lg">✍️</span>
+        <span>Latihan</span>
+      </button>
+      <button onclick="Engine.switchTab('materi')" data-nav="materi" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
+        <span class="text-lg">📖</span>
+        <span>Materi</span>
+      </button>
+      <button onclick="Engine.switchTab('sas')" data-nav="sas" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
+        <span class="text-lg">🎯</span>
+        <span>Prediksi SAS</span>
+      </button>
+      <button onclick="Engine.switchTab('analisis')" data-nav="analisis" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
+        <span class="text-lg">📊</span>
+        <span>Analisis</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL PAKET TERKUNCI (CROSS-SELL LYNK.ID) -->
+  <div id="lock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="card w-full max-w-md p-6 relative animate-fade-in">
+      <button onclick="Engine.closeLockModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-200/40 font-bold">✕</button>
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-3" style="background: var(--highlight-bg); border: 1px solid var(--highlight-border);">🔒</div>
+      <h3 id="lock-modal-title" class="text-lg font-extrabold mb-1">Paket Belum Terbuka</h3>
+      <p id="lock-modal-desc" class="text-sm mb-4" style="color: var(--text-muted);">
+        Dapatkan akses lengkap Ringkasan Materi bergambar, Latihan per Bab, dan Simulasi Prediksi SAS untuk mapel ini di toko resmi kami.
+      </p>
+      <div class="card-alt p-3.5 text-xs space-y-1.5 mb-5" style="color: var(--text-muted);">
+        <div>✅ Ringkasan materi terstruktur &amp; ramah mata</div>
+        <div>✅ Pembahasan detail + Trik Menjawab &amp; Konsep Kunci</div>
+        <div>✅ Prediksi SAS dinamis sesuai bab yang diujikan di sekolah</div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a id="lock-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-3 text-center text-sm flex-1">
+          Buka Paket di Lynk.id ↗
+        </a>
+        <button onclick="Engine.closeLockModal()" class="btn-outline px-4 py-3 text-sm">
+          Nanti Saja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX ZOOM GAMBAR / SVG -->
+  <div id="lightbox-modal" onclick="Engine.closeLightbox()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/85 backdrop-blur-xs p-4">
+    <div onclick="event.stopPropagation()" class="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#0F2B46] text-white">
+        <span class="text-xs sm:text-sm font-bold">Pratinjau Gambar Diperbesar</span>
+        <button onclick="Engine.closeLightbox()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div id="lightbox-content" class="p-4 overflow-auto flex items-center justify-center bg-white min-h-[220px] max-h-[72vh]">
+        <!-- Gambar/SVG zoom -->
+      </div>
+      <div id="lightbox-caption" class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs sm:text-sm text-slate-700 text-center hidden"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast-box" class="pointer-events-none fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-[380px] flex justify-center transition-all duration-300 opacity-0 translate-y-4">
+    <div class="px-4 py-2.5 rounded-2xl bg-[#0F2B46] text-white text-xs font-semibold shadow-xl border border-white/15 flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">Notifikasi</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TEMPAT MEMANGGIL FILE DATA EKSTERNAL (CONTOH: data-ipas-6.js)
+       Saat file data mapel sudah jadi di folder yang sama, hapus tanda
+       komentar pada baris di bawah ini atau tambahkan sesuai nama filemu:
+       ====================================================================== -->
+   <script src="data-ipas-6.js"></script> 
+  <!-- <script src="data-ipa-9.js"></script> -->
+
+  <script>
+    // =========================================================================
+    // ZONA 1: PENGATURAN MASTER & BANK DATA BAWAAN (MUDAH DIEDIT)
+    // =========================================================================
+    const APP_CONFIG = {
+      appTitle: "APLIKASI LATIHAN SOAL MANDIRI IPAS KELAS 6 | BU GURU ISMA",
+      brandSubtitle: "Powered by Bu Guru Isma - Guru Sahabat Digital",
+      homeBadge: "Belajar Mandiri Lebih Terarah • IPAS Kelas 6",
+      homeHeadline: "Siap Hadapi Penilaian Harian & Prediksi SAS IPAS Kelas 6",
+      homeTagline: "Dilengkapi ringkasan materi 6 bab bergambar, latihan soal per bab dengan pembahasan detail, serta simulasi Prediksi SAS 40 soal yang bisa diatur sesuai bab di sekolahmu.",
+      footerText: "© Bu Guru Isma - Guru Sahabat Digital • Hak Cipta Dilindungi untuk Pembeli Resmi Lynk.id",
+
+      // Nama file logo di folder yang sama
+      logoUrl: "logo-buguruisma.png",
+
+      // Ganti link di bawah dengan URL toko / halaman produk Lynk.id aslimu
+      storeUrl: "https://lynk.id/buguruisma",
+      lockModalDesc: "Paket ini belum terbuka di aksesmu. Dapatkan akses lengkapnya di toko resmi Bu Guru Isma di Lynk.id.",
+      lockButtonText: "Buka di Lynk.id ↗",
+
+      // Buka penuh akses IPAS Kelas 6 untuk pembeli (bisa juga diisi ["ALL"] jika ada bundel mapel lain)
+      unlockedIds: [],
+
+      // Dimatikan agar data contoh bawaan (IPA Kelas 9 & Matematika kosong) tidak ikut tampil
+      showBuiltInSamples: false,
+
+      // Estimasi waktu per 1 soal di mode Prediksi SAS (dalam menit)
+      sasMinutesPerQuestion: 1.5
+    };
+
+    // Contoh data bawaan (sudah mendukung format gambar, gambarSvg, gambarCaption)
+    const BUILT_IN_PACKAGES = [
+      {
+        id: "ipas-6-ganjil",
+        jenjang: "sd",
+        kelas: "Kelas 6",
+        mapel: "IPAS",
+        deskripsi: "Rangka & sistem gerak, energi listrik, serta penjelajahan antariksa dengan visual ringkas.",
+        lynkUrl: "https://lynk.id/buguruisma",
+        bab: [
+          {
+            id: "bab-1",
+            nomor: 1,
+            judul: "Bagaimana Tubuh Kita Bergerak?",
+            materi: [
+              {
+                judul: "Subbab 1: Fungsi Rangka & Sendi",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                isi: `
+                  <p>Tubuh manusia bisa berdiri tegak dan bergerak bebas karena kerja sama antara <strong>tulang (rangka)</strong> sebagai alat gerak pasif dan <strong>otot</strong> sebagai alat gerak aktif.</p>
+                  <ul>
+                    <li><strong>Tengkorak:</strong> Melindungi otak dan organ indra di kepala.</li>
+                    <li><strong>Tulang Rusuk &amp; Dada:</strong> Melindungi jantung dan paru-paru.</li>
+                    <li><strong>Tulang Belakang:</strong> Menopang tubuh dan melindungi sumsum tulang belakang.</li>
+                  </ul>
+                  <table>
+                    <tr><th>Jenis Sendi</th><th>Arah Gerak</th><th>Contoh Lokasi</th></tr>
+                    <tr><td>Sendi Engsel</td><td>Satu arah</td><td>Siku dan lutut</td></tr>
+                    <tr><td>Sendi Peluru</td><td>Segala arah</td><td>Bahu dan panggul</td></tr>
+                    <tr><td>Sendi Putar</td><td>Memutar</td><td>Leher (tulang atlas)</td></tr>
+                    <tr><td>Sendi Pelana</td><td>Dua arah</td><td>Pangkal ibu jari</td></tr>
+                  </table>
+                `,
+                catatan: "Ingat singkatan: Engsel = Pintu (1 arah), Peluru = Bebas (segala arah), Putar = Geleng kepala."
+              },
+              {
+                judul: "Subbab 2: Tiga Jenis Otot & Sistem Saraf",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                isi: `
+                  <p>Otot menggerakkan tulang dengan cara berkontraksi (memendek) dan relaksasi (memanjang).</p>
+                  <ul>
+                    <li><strong>Otot Lurik:</strong> Menempel pada rangka, bekerja secara <em>sadar</em>, cepat lelah.</li>
+                    <li><strong>Otot Polos:</strong> Berada di organ dalam (lambung, usus), bekerja <em>tak sadar</em>.</li>
+                    <li><strong>Otot Jantung:</strong> Khusus di dinding jantung, berbentuk lurik bercabang, bekerja <em>tak sadar</em> dan tidak pernah lelah.</li>
+                  </ul>
+                  <div class="formula-box">Alur Gerak Sadar: Rangsang → Indra → Saraf Sensorik → Otak → Saraf Motorik → Otot</div>
+                `,
+                catatan: "Gerak refleks (seperti menarik tangan dari benda panas) diproses di sumsum tulang belakang agar lebih cepat."
+              }
+            ],
+            latihan: [
+              {
+                id: "sd-b1-l1",
+                soal: "Saat bermain bulu tangkis, Raka mengayunkan lengan atasnya memutar ke segala arah untuk melakukan pukulan smes. Jenis sendi yang berperan utama pada pangkal lengan (bahu) Raka adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Sendi engsel",
+                  "Sendi peluru",
+                  "Sendi geser",
+                  "Sendi pelana"
+                ],
+                kunci: 1,
+                pembahasan: `
+                  <p><strong>Jawaban benar: B (Sendi peluru).</strong></p>
+                  <p>Pangkal lengan atas bertemu dengan tulang belikat pada bahu membentuk <strong>sendi peluru</strong>. Ujung tulang yang berbentuk bulat masuk ke mangkuk tulang lain sehingga memungkinkan gerakan bebas ke segala arah.</p>
+                  <ul>
+                    <li>Sendi engsel (siku/lutut) hanya bergerak satu arah.</li>
+                    <li>Sendi pelana (pangkal ibu jari) bergerak dua arah.</li>
+                  </ul>
+                `,
+                highlightTipe: "Kata Kunci",
+                highlightIsi: "Kata 'ke segala arah' dan lokasi 'bahu/panggul' selalu merujuk pada Sendi Peluru."
+              },
+              {
+                id: "sd-b1-l2",
+                soal: "Ketika tidur pulas di malam hari, jantung manusia tetap berdetak dan lambung tetap mencerna makanan tanpa perlu diperintah secara sadar. Hal ini membuktikan bahwa jantung dan lambung tersusun atas ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Otot jantung dan otot polos",
+                  "Otot lurik dan otot polos",
+                  "Otot jantung dan otot lurik",
+                  "Otot rangka dan otot polos"
+                ],
+                kunci: 0,
+                pembahasan: `
+                  <p><strong>Jawaban benar: A (Otot jantung dan otot polos).</strong></p>
+                  <p>Organ yang bekerja secara tidak sadar (involunter) adalah jantung (disusun oleh <strong>otot jantung</strong>) dan organ pencernaan seperti lambung (disusun oleh <strong>otot polos</strong>). Sementara itu, otot lurik atau otot rangka hanya bergerak sesuai kesadaran kita.</p>
+                `,
+                highlightTipe: "Konsep Kunci",
+                highlightIsi: "Kerja tak sadar dimiliki oleh Otot Polos (organ dalam) dan Otot Jantung; hanya Otot Lurik yang bekerja sadar."
+              }
+            ],
+            sas: [
+              {
+                id: "sd-b1-s1",
+                soal: "Seorang siswa terbiasa membawa tas ransel sangat berat hanya di satu sisi bahu setiap hari. Kebiasaan tersebut berisiko menyebabkan kelainan tulang belakang melengkung ke samping yang disebut ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Kifosis",
+                  "Lordosis",
+                  "Skoliosis",
+                  "Osteoporosis"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (Skoliosis).</strong></p>
+                  <p>Beban berat di satu sisi membuat tulang belakang tertarik dan melengkung ke kiri atau kanan menyerupai huruf S atau C, kondisi ini dinamakan <strong>skoliosis</strong>.</p>
+                  <ul>
+                    <li><strong>Kifosis:</strong> membungkuk ke belakang.</li>
+                    <li><strong>Lordosis:</strong> melengkung terlalu jauh ke depan.</li>
+                  </ul>
+                `,
+                highlightTipe: "Trik Menjawab",
+                highlightIsi: "Ingat huruf awalnya: S-koliosis = Samping (huruf S), K-ifosis = bungkuk ke belaKang."
+              },
+              {
+                id: "sd-b1-s2",
+                soal: "Secara tidak sengaja jari Dina menyentuh panci panas dan ia langsung menarik tangannya dalam sekejap sebelum sempat berpikir. Pusat kendali yang mengatur gerak refleks cepat tersebut adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Otak besar",
+                  "Otak kecil",
+                  "Sumsum tulang belakang",
+                  "Tulang tengkorak"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (Sumsum tulang belakang).</strong></p>
+                  <p>Gerak refleks adalah respons otomatis untuk melindungi tubuh dari bahaya mendadak. Jalurnya dipersingkat melalui <strong>sumsum tulang belakang</strong> tanpa menunggu proses berpikir di otak besar.</p>
+                `,
+                highlightTipe: "Konsep Kunci",
+                highlightIsi: "Gerak sadar dikendalikan Otak; gerak refleks cepat dikendalikan Sumsum Tulang Belakang."
+              }
+            ]
+          },
+          {
+            id: "bab-2",
+            nomor: 2,
+            judul: "Energi Listrik & Rangkaian Sederhana",
+            materi: [
+              {
+                judul: "Subbab 1: Perbandingan Rangkaian Seri & Paralel",
+                gambar: "",
+                gambarSvg: `<svg viewBox="0 0 460 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="212" height="158" rx="12" fill="#FDF7F3" stroke="#EEDBD3" stroke-width="2"/>
+                  <text x="114" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#B84E39">RANGKAIAN SERI (1 Jalur)</text>
+                  <rect x="42" y="55" width="144" height="78" fill="none" stroke="#0F2B46" stroke-width="3"/>
+                  <circle cx="88" cy="55" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="88" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L1</text>
+                  <circle cx="142" cy="55" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="142" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L2</text>
+                  <rect x="94" y="123" width="40" height="20" rx="4" fill="#0F2B46"/>
+                  <text x="114" y="137" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">BAT</text>
+                  <text x="114" y="158" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#645550">Jika L1 padam, L2 ikut padam</text>
+
+                  <rect x="240" y="8" width="212" height="158" rx="12" fill="#F2F5FA" stroke="#DCE4F0" stroke-width="2"/>
+                  <text x="346" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2E2A64">RANGKAIAN PARALEL (Bercabang)</text>
+                  <rect x="274" y="48" width="144" height="85" fill="none" stroke="#0F2B46" stroke-width="3"/>
+                  <line x1="274" y1="90" x2="418" y2="90" stroke="#0F2B46" stroke-width="3"/>
+                  <circle cx="346" cy="48" r="13" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="346" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L1</text>
+                  <circle cx="346" cy="90" r="13" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="346" y="94" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L2</text>
+                  <rect x="326" y="123" width="40" height="20" rx="4" fill="#0F2B46"/>
+                  <text x="346" y="137" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">BAT</text>
+                  <text x="346" y="158" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#52617A">Jika L1 padam, L2 tetap menyala</text>
+                </svg>`,
+                gambarCaption: "Gambar 2.1 Perbandingan jalur arus listrik pada rangkaian seri dan paralel (Ketuk gambar untuk memperbesar).",
+                isi: `
+                  <p>Arus listrik hanya dapat mengalir pada <strong>rangkaian tertutup</strong>. Penyusunan lampu umumnya terbagi menjadi rangkaian seri dan paralel:</p>
+                  <table>
+                    <tr><th>Aspek</th><th>Rangkaian Seri</th><th>Rangkaian Paralel</th></tr>
+                    <tr><td>Jalur Kabel</td><td>Sejajar (1 jalur)</td><td>Bercabang</td></tr>
+                    <tr><td>Nyala Lampu</td><td>Lebih redup jika ditambah</td><td>Sama terang</td></tr>
+                    <tr><td>Jika 1 Lampu Putus</td><td>Semua ikut padam</td><td>Lampu cabang lain tetap nyala</td></tr>
+                  </table>
+                `,
+                catatan: "Lampu di rumah dan lampu lalu lintas selalu dirangkai paralel agar bisa dinyalakan/dimatikan terpisah."
+              }
+            ],
+            latihan: [
+              {
+                id: "sd-b2-l1",
+                soal: "Perhatikan skema rangkaian listrik di bawah ini! Jika sakelar S ditutup lalu lampu L1 tiba-tiba dilepas dari dudukannya, kondisi lampu L2 dan L3 adalah ....",
+                gambar: "",
+                gambarSvg: `<svg viewBox="0 0 360 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="352" height="142" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                  <rect x="45" y="32" width="270" height="86" fill="none" stroke="#0F2B46" stroke-width="3"/>
+                  <line x1="130" y1="32" x2="130" y2="74" stroke="#0F2B46" stroke-width="3"/>
+                  <line x1="130" y1="74" x2="315" y2="74" stroke="#0F2B46" stroke-width="3"/>
+                  <circle cx="88" cy="32" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="88" y="37" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L1</text>
+                  <circle cx="222" cy="32" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="222" y="37" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L2</text>
+                  <circle cx="222" cy="74" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="222" y="79" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400E">L3</text>
+                  <rect x="152" y="106" width="56" height="22" rx="5" fill="#0F2B46"/>
+                  <text x="180" y="121" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">BATERAI</text>
+                  <circle cx="95" cy="118" r="6" fill="#1F8A5B"/>
+                  <text x="95" y="138" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F2B46">Sakelar S</text>
+                </svg>`,
+                gambarCaption: "Skema rangkaian campuran (Ketuk untuk memperbesar)",
+                opsi: [
+                  "L2 dan L3 tetap menyala terang",
+                  "L2 padam, sedangkan L3 tetap menyala",
+                  "L2 tetap menyala, sedangkan L3 padam",
+                  "L2 dan L3 keduanya ikut padam"
+                ],
+                kunci: 3,
+                pembahasan: `
+                  <p><strong>Jawaban benar: D (L2 dan L3 keduanya ikut padam).</strong></p>
+                  <p>Perhatikan posisi <strong>L1</strong>: lampu L1 terletak di <strong>jalur utama</strong> sebelum arus bercabang menuju L2 dan L3. Jika L1 dilepas, jalur utama langsung terputus sehingga tidak ada arus listrik yang bisa mengalir ke cabang L2 maupun L3.</p>
+                `,
+                highlightTipe: "Trik Menjawab",
+                highlightIsi: "Telusuri aliran arus dari kutub baterai dengan jarimu. Jika jalur utama sebelum cabang terputus, seluruh lampu di belakangnya pasti ikut padam."
+              }
+            ],
+            sas: [
+              {
+                id: "sd-b2-s1",
+                soal: "Mengapa instalasi lampu di setiap ruangan rumah dipasang menggunakan rangkaian paralel, bukan rangkaian seri?",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Agar penggunaan kabel listrik jauh lebih hemat",
+                  "Agar lampu di tiap ruangan dapat dinyalakan atau dimatikan sendiri-sendiri",
+                  "Agar nyala lampu menjadi semakin redup sehingga hemat energi",
+                  "Agar semua lampu langsung padam jika satu bohlam putus"
+                ],
+                kunci: 1,
+                pembahasan: `
+                  <p><strong>Jawaban benar: B.</strong></p>
+                  <p>Pada rangkaian paralel, setiap ruangan memiliki cabang arusnya sendiri lengkap dengan sakelarnya. Jadi, saat lampu kamar tidur dimatikan, lampu ruang tamu tetap dapat menyala dengan terang yang sama.</p>
+                `,
+                highlightTipe: "Konsep Kunci",
+                highlightIsi: "Keunggulan utama paralel: kerja tiap cabang independen (tidak saling memengaruhi) dan nyala lampu sama terang."
+              },
+              {
+                id: "sd-b2-s2",
+                soal: "Benda berikut yang tergolong isolator listrik dan tepat digunakan sebagai pelapis pegangan obeng adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "Tembaga dan aluminium",
+                  "Besi dan baja",
+                  "Karet dan plastik keras",
+                  "Grafit dan air garam"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (Karet dan plastik keras).</strong></p>
+                  <p><strong>Isolator</strong> adalah bahan yang tidak dapat menghantarkan arus listrik sehingga melindungi tangan dari sengatan listrik. Karet dan plastik adalah isolator yang kuat, sedangkan logam (tembaga, besi, aluminium) adalah konduktor.</p>
+                `,
+                highlightTipe: "Kata Kunci",
+                highlightIsi: "Konduktor = penghantar (umumnya logam); Isolator = penghambat/pelindung (karet, plastik, kayu kering)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ipa-9-ganjil",
+        jenjang: "smp",
+        kelas: "Kelas 9",
+        mapel: "IPA",
+        deskripsi: "Pertumbuhan & perkembangan, sistem koordinasi, tekanan zat, serta listrik dinamis berbasis penalaran.",
+        lynkUrl: "https://lynk.id/buguruisma",
+        bab: [
+          {
+            id: "bab-1",
+            nomor: 1,
+            judul: "Tekanan Zat dan Penerapannya",
+            materi: [
+              {
+                judul: "Subbab 1: Tekanan Zat Padat & Zat Cair (Hidrostatis)",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                isi: `
+                  <p><strong>Tekanan zat padat</strong> berbanding lurus dengan besar gaya dorong dan berbanding terbalik dengan luas bidang sentuhnya.</p>
+                  <div class="formula-box">P = F / A &nbsp;&nbsp;(Satuan: N/m² atau Pascal / Pa)</div>
+                  <p>Sementara itu, <strong>tekanan hidrostatis</strong> adalah tekanan di dalam zat cair diam yang dipengaruhi kedalaman dari permukaan:</p>
+                  <div class="formula-box">P_h = ρ × g × h</div>
+                  <ul>
+                    <li><strong>ρ (rho):</strong> massa jenis zat cair (kg/m³)</li>
+                    <li><strong>g:</strong> percepatan gravitasi (umumnya 10 m/s²)</li>
+                    <li><strong>h:</strong> kedalaman diukur dari <em>permukaan atas</em> zat cair (meter)</li>
+                  </ul>
+                `,
+                catatan: "Hati-hati pada soal ikan di akuarium: nilai h selalu diukur dari PERMUKAAN AIR ke posisi ikan, bukan dari dasar akuarium!"
+              }
+            ],
+            latihan: [
+              {
+                id: "smp-b1-l1",
+                soal: "Seekor ikan berada di dalam akuarium berisi air (massa jenis 1.000 kg/m³ dan g = 10 m/s²) seperti pada gambar. Besar tekanan hidrostatis yang dialami ikan tersebut adalah ....",
+                gambar: "",
+                gambarSvg: `<svg viewBox="0 0 320 170" width="100%" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="20" width="180" height="130" fill="#E0F2FE" stroke="#0369A1" stroke-width="3" rx="4"/>
+                  <line x1="40" y1="36" x2="220" y2="36" stroke="#0284C7" stroke-width="2" stroke-dasharray="6,4"/>
+                  <text x="130" y="31" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0369A1">Permukaan Air</text>
+                  <ellipse cx="130" cy="106" rx="22" ry="11" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                  <polygon points="108,106 94,97 94,115" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                  <circle cx="143" cy="103" r="2.5" fill="#0F172A"/>
+                  <line x1="242" y1="36" x2="242" y2="150" stroke="#334155" stroke-width="1.5"/>
+                  <text x="250" y="96" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Tinggi air = 80 cm</text>
+                  <line x1="175" y1="106" x2="175" y2="150" stroke="#DC2626" stroke-width="2"/>
+                  <text x="180" y="133" font-family="sans-serif" font-size="10" font-weight="bold" fill="#DC2626">20 cm</text>
+                </svg>`,
+                gambarCaption: "Posisi ikan berada 20 cm di atas dasar akuarium (Ketuk gambar untuk memperbesar)",
+                opsi: [
+                  "2.000 Pa",
+                  "6.000 Pa",
+                  "8.000 Pa",
+                  "10.000 Pa"
+                ],
+                kunci: 1,
+                pembahasan: `
+                  <p><strong>Jawaban benar: B (6.000 Pa).</strong></p>
+                  <p>Langkah penyelesaian:</p>
+                  <ul>
+                    <li>Kedalaman ikan diukur dari permukaan air: <strong>h = 80 cm - 20 cm = 60 cm = 0,6 m</strong>.</li>
+                    <li>Hitung tekanan hidrostatis: <strong>P_h = ρ × g × h = 1.000 × 10 × 0,6 = 6.000 Pa</strong>.</li>
+                  </ul>
+                `,
+                highlightTipe: "Trik Menjawab",
+                highlightIsi: "Jangan langsung pakai angka dekat dasar! Selalu kurangi tinggi total air dengan jarak ikan dari dasar, lalu ubah cm ke meter."
+              }
+            ],
+            sas: [
+              {
+                id: "smp-b1-s1",
+                soal: "Sebuah balok bermassa 4 kg (g = 10 m/s²) diletakkan di atas lantai. Agar menghasilkan tekanan terbesar pada lantai, sisi balok yang harus menyentuh lantai adalah sisi dengan ukuran ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "20 cm × 10 cm",
+                  "20 cm × 5 cm",
+                  "10 cm × 5 cm",
+                  "Semua sisi menghasilkan tekanan sama besar"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (10 cm × 5 cm).</strong></p>
+                  <p>Berdasarkan rumus <strong>P = F / A</strong>, dengan berat benda (F) yang tetap sama, tekanan terbesar dihasilkan oleh <strong>luas bidang sentuh (A) yang paling kecil</strong>.</p>
+                  <ul>
+                    <li>20 × 10 = 200 cm²</li>
+                    <li>20 × 5 = 100 cm²</li>
+                    <li><strong>10 × 5 = 50 cm² (terkecil → tekanan terbesar)</strong></li>
+                  </ul>
+                `,
+                highlightTipe: "Konsep Kunci",
+                highlightIsi: "Makin KECIL luas bidang tekan (seperti ujung paku atau pisau tajam), makin BESAR tekanan yang dihasilkan."
+              },
+              {
+                id: "smp-b1-s2",
+                soal: "Dongkrak hidrolik memiliki luas penampang kecil A1 = 5 cm² dan penampang besar A2 = 200 cm². Jika mobil seberat 12.000 N diletakkan di penampang besar, gaya minimal yang diperlukan pada penampang kecil adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "150 N",
+                  "300 N",
+                  "600 N",
+                  "2.400 N"
+                ],
+                kunci: 1,
+                pembahasan: `
+                  <p><strong>Jawaban benar: B (300 N).</strong></p>
+                  <p>Gunakan Hukum Pascal: <strong>F1 / A1 = F2 / A2</strong></p>
+                  <ul>
+                    <li>F1 / 5 = 12.000 / 200</li>
+                    <li>F1 / 5 = 60</li>
+                    <li><strong>F1 = 60 × 5 = 300 N</strong></li>
+                  </ul>
+                `,
+                highlightTipe: "Trik Menjawab",
+                highlightIsi: "Pada Hukum Pascal, selama satuan A1 dan A2 sama (sama-sama cm²), kamu tidak perlu mengubahnya ke m² agar hitungan lebih cepat."
+              }
+            ]
+          },
+          {
+            id: "bab-2",
+            nomor: 2,
+            judul: "Listrik Dinamis & Hukum Ohm",
+            materi: [
+              {
+                judul: "Subbab 1: Hukum Ohm & Rangkaian Hambatan",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                isi: `
+                  <p>Kuat arus listrik (I) yang mengalir pada penghantar berbanding lurus dengan beda potensial (V) dan berbanding terbalik dengan hambatan (R).</p>
+                  <div class="formula-box">V = I × R &nbsp;&nbsp;|&nbsp;&nbsp; R_seri = R1 + R2 &nbsp;&nbsp;|&nbsp;&nbsp; 1/R_paralel = 1/R1 + 1/R2</div>
+                  <ul>
+                    <li><strong>V:</strong> Tegangan listrik (Volt)</li>
+                    <li><strong>I:</strong> Kuat arus listrik (Ampere)</li>
+                    <li><strong>R:</strong> Hambatan listrik (Ohm / Ω)</li>
+                  </ul>
+                `,
+                catatan: "Ingat segitiga sakti 'V-I-R': tutup huruf yang ditanya untuk langsung tahu apakah harus dikali atau dibagi."
+              }
+            ],
+            latihan: [
+              {
+                id: "smp-b2-l1",
+                soal: "Dua buah hambatan masing-masing 6 Ω dan 3 Ω dirangkai secara paralel, lalu dihubungkan dengan sumber tegangan 12 Volt. Kuat arus total yang mengalir pada rangkaian adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "2 Ampere",
+                  "4 Ampere",
+                  "6 Ampere",
+                  "9 Ampere"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (6 Ampere).</strong></p>
+                  <ul>
+                    <li>Hitung hambatan paralel: 1/Rp = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 → <strong>Rp = 2 Ω</strong>.</li>
+                    <li>Hitung kuat arus total (Hukum Ohm): <strong>I = V / Rp = 12 / 2 = 6 Ampere</strong>.</li>
+                  </ul>
+                `,
+                highlightTipe: "Trik Menjawab",
+                highlightIsi: "Untuk 2 hambatan paralel, gunakan rumus cepat: Rp = (R1 × R2) / (R1 + R2) → (6 × 3) / (6 + 3) = 18 / 9 = 2 Ω."
+              }
+            ],
+            sas: [
+              {
+                id: "smp-b2-s1",
+                soal: "Sebuah setrika listrik memiliki daya 300 Watt dan digunakan selama 2 jam setiap hari. Energi listrik yang dipakai setrika tersebut selama 30 hari adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "6 kWh",
+                  "12 kWh",
+                  "18 kWh",
+                  "36 kWh"
+                ],
+                kunci: 2,
+                pembahasan: `
+                  <p><strong>Jawaban benar: C (18 kWh).</strong></p>
+                  <ul>
+                    <li>Energi per hari: W = P × t = 300 W × 2 jam = 600 Wh = <strong>0,6 kWh</strong>.</li>
+                    <li>Energi 30 hari: 0,6 kWh × 30 = <strong>18 kWh</strong>.</li>
+                  </ul>
+                `,
+                highlightTipe: "Konsep Kunci",
+                highlightIsi: "1 kWh = 1.000 Wh. Selalu bagi hasil (Watt × jam) dengan 1.000 untuk memperoleh satuan kWh."
+              },
+              {
+                id: "smp-b2-s2",
+                soal: "Jika sebuah lampu berhambatan 24 Ω dialiri arus listrik sebesar 0,5 Ampere, maka besar tegangan pada ujung-ujung lampu tersebut adalah ....",
+                gambar: "",
+                gambarSvg: ``,
+                gambarCaption: "",
+                opsi: [
+                  "6 Volt",
+                  "12 Volt",
+                  "24 Volt",
+                  "48 Volt"
+                ],
+                kunci: 1,
+                pembahasan: `
+                  <p><strong>Jawaban benar: B (12 Volt).</strong></p>
+                  <p>Menggunakan Hukum Ohm <strong>V = I × R</strong> → V = 0,5 A × 24 Ω = <strong>12 Volt</strong>.</p>
+                `,
+                highlightTipe: "Kata Kunci",
+                highlightIsi: "Tegangan (V) selalu hasil kali Kuat Arus (I) dan Hambatan (R)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "mtk-6-ganjil",
+        jenjang: "sd",
+        kelas: "Kelas 6",
+        mapel: "Matematika",
+        deskripsi: "Pecahan & desimal, rasio perbandingan, serta bangun ruang berbasis soal cerita kontekstual.",
+        lynkUrl: "https://lynk.id/buguruisma",
+        bab: []
+      },
+      {
+        id: "mtk-9-ganjil",
+        jenjang: "smp",
+        kelas: "Kelas 9",
+        mapel: "Matematika",
+        deskripsi: "Sistem persamaan linear, bangun ruang sisi lengkung, dan transformasi geometri.",
+        lynkUrl: "https://lynk.id/buguruisma",
+        bab: []
+      }
+    ];
+
+    // =========================================================================
+    // ZONA 2: MESIN APLIKASI MASTER (TIDAK PERLU DIUBAH SAAT MENAMBAH SOAL)
+    // =========================================================================
+    const Engine = (() => {
+      const STORAGE_KEY = "bgi_latihan_mandiri_v3";
+      const HURUF = ["A", "B", "C", "D", "E"];
+
+      let allPackages = [];
+      let state = {
+        view: "home",            // 'home' | 'package'
+        homeFilter: "all",       // 'all' | 'sd' | 'smp'
+        pkgId: null,
+        tab: "latihan",          // 'latihan' | 'materi' | 'sas' | 'analisis'
+        // Latihan Bab
+        activeBabId: null,
+        latihanIdx: 0,
+        latihanAnswers: {},      // { questionId: chosenIndex }
+        // Ringkasan Materi
+        materiBabId: null,
+        materiMode: "card",      // 'card' | 'all'
+        materiCardIdx: 0,
+        // Prediksi SAS
+        sasSelectedBabIds: [],
+        sasActive: false,
+        sasFinished: false,
+        sasQuestions: [],
+        sasIdx: 0,
+        sasAnswers: {},
+        sasDoubt: {},
+        sasTimeLeft: 0,
+        sasTimerId: null,
+        sasResult: null,
+        sasShowReview: false,
+        // Aksesibilitas
+        dark: false,
+        fontScale: 1
+      };
+
+      let progress = {
+        readMateri: {},          // { "pkgId|babId|cardIdx": true }
+        latihanStats: {},        // { "pkgId|babId": { answered: { qId: boolean } } }
+        sasHistory: []           // [{ pkgId, date, score, total, correct, perBab }]
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.progress) progress = Object.assign(progress, parsed.progress);
+            if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+            if (typeof parsed.fontScale === "number") state.fontScale = parsed.fontScale;
+          }
+        } catch (err) {
+          // Abaikan jika storage dibatasi iframe
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            progress,
+            dark: state.dark,
+            fontScale: state.fontScale
+          }));
+        } catch (err) {
+          // Abaikan jika storage dibatasi
+        }
+      }
+
+      function mergePackages() {
+        const map = new Map();
+        if (APP_CONFIG.showBuiltInSamples) {
+          BUILT_IN_PACKAGES.forEach((p) => map.set(p.id, p));
+        }
+        const externals = Array.isArray(window.EXTERNAL_PACKAGES) ? window.EXTERNAL_PACKAGES : [];
+        externals.forEach((p) => {
+          if (p && p.id) map.set(p.id, p);
+        });
+        allPackages = Array.from(map.values());
+      }
+
+      function isUnlocked(pkgId) {
+        if (!Array.isArray(APP_CONFIG.unlockedIds)) return true;
+        return APP_CONFIG.unlockedIds.includes("ALL") || APP_CONFIG.unlockedIds.includes(pkgId);
+      }
+
+      function getPkg(id = state.pkgId) {
+        return allPackages.find((p) => p.id === id) || null;
+      }
+
+      function applyThemeAndPrefs() {
+        const html = document.documentElement;
+        if (state.view === "home") {
+          html.setAttribute("data-theme", "home");
+        } else {
+          const pkg = getPkg();
+          html.setAttribute("data-theme", pkg ? pkg.jenjang : "home");
+        }
+        html.setAttribute("data-dark", state.dark ? "true" : "false");
+        html.style.setProperty("--font-scale", String(state.fontScale));
+
+        const darkBtn = document.getElementById("dark-toggle-btn");
+        if (darkBtn) darkBtn.textContent = state.dark ? "☀️" : "🌙";
+      }
+
+      function setupBranding() {
+        const titleEl = document.getElementById("header-app-title");
+        const subEl = document.getElementById("header-brand-sub");
+        const logoWrap = document.getElementById("header-logo-wrap");
+
+        if (titleEl) titleEl.textContent = APP_CONFIG.appTitle;
+        if (subEl) subEl.textContent = APP_CONFIG.brandSubtitle;
+
+        if (logoWrap) {
+          if (APP_CONFIG.logoUrl) {
+            logoWrap.innerHTML = `<img src="${escapeAttr(APP_CONFIG.logoUrl)}" alt="Logo-BuGuruIsma" class="w-full h-full object-contain" onerror="this.parentNode.innerHTML='<span style=&quot;color:#0F2B46;font-weight:800;font-size:13px;&quot;>BGI</span>'">`;
+          } else {
+            logoWrap.innerHTML = `<span style="color:#0F2B46;font-weight:800;font-size:13px;">BGI</span>`;
+          }
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, icon = "✨") {
+        const box = document.getElementById("toast-box");
+        const iconEl = document.getElementById("toast-icon");
+        const msgEl = document.getElementById("toast-msg");
+        if (!box || !msgEl) return;
+        iconEl.textContent = icon;
+        msgEl.textContent = msg;
+        box.classList.remove("opacity-0", "translate-y-4");
+        box.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => {
+          box.classList.add("opacity-0", "translate-y-4");
+          box.classList.remove("opacity-100", "translate-y-0");
+        }, 2600);
+      }
+
+      // Render Media Gambar PNG/JPG atau SVG + Caption + Trigger Zoom
+      function renderMediaBlock(item, showCaption = true) {
+        if (!item) return "";
+        const hasImg = item.gambar && String(item.gambar).trim() !== "";
+        const hasSvg = item.gambarSvg && String(item.gambarSvg).trim() !== "";
+        if (!hasImg && !hasSvg) return "";
+
+        const caption = showCaption && item.gambarCaption ? String(item.gambarCaption).trim() : "";
+        let innerVisual = "";
+
+        if (hasSvg) {
+          innerVisual = item.gambarSvg;
+        } else if (hasImg) {
+          innerVisual = `<img src="${escapeAttr(item.gambar)}" alt="${escapeAttr(caption || 'Ilustrasi materi/soal')}" loading="lazy" onerror="this.outerHTML='<div class=&quot;p-4 text-center text-xs text-slate-500&quot;>🖼️ Gambar belum ditemukan di folder: <strong>${escapeAttr(item.gambar)}</strong></div>'" />`;
+        }
+
+        return `
+          <figure class="media-figure">
+            <div class="zoomable-media" data-caption="${escapeAttr(caption)}" title="Ketuk untuk memperbesar gambar">
+              ${innerVisual}
+              <span class="zoom-hint">🔍 Perbesar</span>
+            </div>
+            ${caption ? `<figcaption class="media-caption">${escapeHtml(caption)}</figcaption>` : ""}
+          </figure>
+        `;
+      }
+
+      function renderPembahasanBlock(q) {
+        const tipe = q.highlightTipe || "Konsep Kunci";
+        const iconMap = {
+          "Trik Menjawab": "⚡",
+          "Konsep Kunci": "💡",
+          "Kata Kunci": "🔑"
+        };
+        const icon = iconMap[tipe] || "💡";
+        return `
+          <div class="mt-4 pt-4 border-t" style="border-color: var(--border);">
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-2 flex items-center gap-1.5" style="color: var(--primary);">
+              <span>📝</span> Pembahasan
+            </div>
+            <div class="rich-content scalable-text mb-3.5" style="color: var(--text);">
+              ${q.pembahasan || "<p>Pembahasan belum tersedia.</p>"}
+            </div>
+            ${q.highlightIsi ? `
+              <div class="highlight-box">
+                <div class="text-xs font-extrabold uppercase tracking-wide mb-1 flex items-center gap-1.5" style="color: var(--accent-text);">
+                  <span>${icon}</span> ${escapeHtml(tipe)}
+                </div>
+                <div class="text-sm font-medium leading-relaxed" style="color: var(--text);">
+                  ${escapeHtml(q.highlightIsi)}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function stopSasTimer() {
+        if (state.sasTimerId) {
+          clearInterval(state.sasTimerId);
+          state.sasTimerId = null;
+        }
+      }
+
+      function formatTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function formatDateShort(iso) {
+        try {
+          return new Date(iso).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (err) {
+          return "-";
+        }
+      }
+
+      // ================= RENDERING UTAMA =================
+      function render() {
+        applyThemeAndPrefs();
+        const root = document.getElementById("app-root");
+        const mobileNav = document.getElementById("mobile-bottom-nav");
+
+        if (state.view === "home") {
+          mobileNav.classList.add("hidden");
+          root.innerHTML = renderHomeView();
+          return;
+        }
+
+        const pkg = getPkg();
+        if (!pkg) {
+          state.view = "home";
+          render();
+          return;
+        }
+
+        mobileNav.classList.remove("hidden");
+        document.querySelectorAll("#mobile-bottom-nav button").forEach((btn) => {
+          const active = btn.getAttribute("data-nav") === state.tab;
+          btn.classList.toggle("nav-tab-active", active);
+          btn.style.color = active ? "" : "var(--text-muted)";
+        });
+
+        root.innerHTML = renderPackageView(pkg);
+      }
+
+      function renderHomeView() {
+        const filtered = allPackages.filter((p) => state.homeFilter === "all" || p.jenjang === state.homeFilter);
+        const sdCount = allPackages.filter((p) => p.jenjang === "sd").length;
+        const smpCount = allPackages.filter((p) => p.jenjang === "smp").length;
+
+        const cardsHtml = filtered.map((pkg) => {
+          const unlocked = isUnlocked(pkg.id);
+          const totalBab = (pkg.bab || []).length;
+          const totalLatihan = (pkg.bab || []).reduce((acc, b) => acc + (b.latihan ? b.latihan.length : 0), 0);
+          const totalSas = (pkg.bab || []).reduce((acc, b) => acc + (b.sas ? b.sas.length : 0), 0);
+          const isSd = pkg.jenjang === "sd";
+          const chipStyle = isSd
+            ? "background:#FCEEEB;color:#B84E39;"
+            : "background:#ECEBFA;color:#2E2A64;";
+
+          return `
+            <div onclick="Engine.openPackage('${escapeAttr(pkg.id)}')" class="card p-5 cursor-pointer hover:-translate-y-0.5 flex flex-col justify-between relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide" style="${chipStyle}">
+                    ${isSd ? "🎒 Jenjang SD" : "📘 Jenjang SMP"} • ${escapeHtml(pkg.kelas)}
+                  </span>
+                  ${unlocked
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:var(--success-bg);color:var(--success);">✓ Terbuka</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:var(--highlight-bg);color:var(--accent-text);">🔒 Buka Paket</span>`
+                  }
+                </div>
+                <h3 class="text-lg font-extrabold mb-1" style="color:var(--text);">
+                  ${escapeHtml(pkg.mapel)} <span class="font-semibold opacity-80">${escapeHtml(pkg.kelas)}</span>
+                </h3>
+                <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--text-muted);">
+                  ${escapeHtml(pkg.deskripsi || "Ringkasan materi, latihan per bab, dan simulasi Prediksi SAS.")}
+                </p>
+              </div>
+              <div class="pt-3 border-t flex items-center justify-between text-xs font-semibold" style="border-color:var(--border);color:var(--text-muted);">
+                <span>${totalBab} Bab • ${totalLatihan + totalSas} Soal</span>
+                <span class="font-bold" style="color:${unlocked ? 'var(--primary)' : 'var(--secondary)'};">
+                  ${unlocked ? "Mulai Belajar →" : "Lihat Paket ↗"}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <!-- Hero Banner Beranda -->
+          <section class="rounded-3xl p-6 sm:p-8 mb-6 text-white relative overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #0F2B46 0%, #1B4268 100%);">
+            <div class="relative z-10 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-3 bg-white/15 text-amber-300 border border-white/15">
+                ✨ ${escapeHtml(APP_CONFIG.homeBadge)}
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2.5">
+                ${escapeHtml(APP_CONFIG.homeHeadline)}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5">
+                ${escapeHtml(APP_CONFIG.homeTagline)}
+              </p>
+              <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">📖 Materi Multi-Kartu + Visual</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">✍️ Pembahasan Detail + Trik</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">🎯 Prediksi SAS Pilih Bab Sendiri</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Filter Jenjang -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold">Pilih Mata Pelajaran</h3>
+            <div class="flex gap-1.5 p-1 rounded-xl" style="background:var(--surface-alt);border:1px solid var(--border);">
+              <button onclick="Engine.setHomeFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.homeFilter === 'all' ? 'bg-[#0F2B46] text-white shadow-xs' : ''}">
+                Semua (${allPackages.length})
+              </button>
+              <button onclick="Engine.setHomeFilter('sd')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.homeFilter === 'sd' ? 'bg-[#B84E39] text-white shadow-xs' : ''}">
+                SD (${sdCount})
+              </button>
+              <button onclick="Engine.setHomeFilter('smp')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.homeFilter === 'smp' ? 'bg-[#2E2A64] text-white shadow-xs' : ''}">
+                SMP (${smpCount})
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Paket Mapel -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            ${cardsHtml || `<div class="card p-6 col-span-2 text-center text-sm" style="color:var(--text-muted);">Belum ada paket mata pelajaran untuk jenjang ini.</div>`}
+          </div>
+
+          <!-- Footer Branding -->
+          <footer class="text-center text-xs py-4 border-t" style="border-color:var(--border);color:var(--text-muted);">
+            ${escapeHtml(APP_CONFIG.footerText)}
+          </footer>
+        `;
+      }
+
+      function renderPackageView(pkg) {
+        const tabs = [
+          { id: "latihan", icon: "✍️", label: "Latihan Bab" },
+          { id: "materi", icon: "📖", label: "Ringkasan Materi" },
+          { id: "sas", icon: "🎯", label: "Prediksi SAS" },
+          { id: "analisis", icon: "📊", label: "Analisis Belajar" }
+        ];
+
+        let tabContent = "";
+        if (state.tab === "latihan") tabContent = renderLatihanTab(pkg);
+        else if (state.tab === "materi") tabContent = renderMateriTab(pkg);
+        else if (state.tab === "sas") tabContent = renderSasTab(pkg);
+        else if (state.tab === "analisis") tabContent = renderAnalisisTab(pkg);
+
+        return `
+          <!-- Subheader Mapel Aktif -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <button onclick="Engine.goHome()" class="btn-outline px-3 py-2 text-xs flex items-center gap-1.5">
+                ← Ganti Mapel
+              </button>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wide" style="color:var(--primary);">
+                  Jenjang ${pkg.jenjang.toUpperCase()} • ${escapeHtml(pkg.kelas)}
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold leading-tight">${escapeHtml(pkg.mapel)}</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Bar Desktop / Tablet -->
+          <div class="hidden sm:grid grid-cols-4 gap-2 p-1.5 rounded-2xl mb-5" style="background:var(--surface-alt);border:1px solid var(--border);">
+            ${tabs.map((t) => `
+              <button onclick="Engine.switchTab('${t.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${state.tab === t.id ? 'text-white shadow-sm' : ''}" style="${state.tab === t.id ? 'background:var(--primary);' : 'color:var(--text-muted);'}">
+                <span>${t.icon}</span> ${t.label}
+              </button>
+            `).join("")}
+          </div>
+
+          ${tabContent}
+        `;
+      }
+
+      // ================= TAB 1: LATIHAN PER BAB =================
+      function renderLatihanTab(pkg) {
+        const babs = pkg.bab || [];
+        if (babs.length === 0) {
+          return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Belum ada bab tersedia pada paket ini.</div>`;
+        }
+
+        // Jika belum memilih bab -> tampilkan daftar bab
+        if (!state.activeBabId) {
+          return `
+            <div class="mb-4">
+              <h3 class="text-base font-extrabold mb-1">Pilih Bab Latihan</h3>
+              <p class="text-xs sm:text-sm" style="color:var(--text-muted);">Pilih bab yang sesuai dengan materi di sekolahmu. Pembahasan langsung muncul setelah kamu menjawab.</p>
+            </div>
+            <div class="space-y-3">
+              ${babs.map((bab) => {
+                const total = (bab.latihan || []).length;
+                const statKey = `${pkg.id}|${bab.id}`;
+                const statObj = (progress.latihanStats[statKey] && progress.latihanStats[statKey].answered) || {};
+                const answeredCount = Object.keys(statObj).length;
+                const correctCount = Object.values(statObj).filter(Boolean).length;
+                const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+                return `
+                  <div onclick="Engine.startLatihanBab('${escapeAttr(bab.id)}')" class="card p-4 sm:p-5 cursor-pointer hover:-translate-y-0.5">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 text-white" style="background:var(--primary);">
+                          ${bab.nomor}
+                        </div>
+                        <div>
+                          <div class="text-xs font-bold mb-0.5" style="color:var(--primary);">Bab ${bab.nomor}</div>
+                          <h4 class="text-sm sm:text-base font-extrabold leading-snug">${escapeHtml(bab.judul)}</h4>
+                          <div class="text-xs mt-1" style="color:var(--text-muted);">
+                            ${total} Soal Latihan ${answeredCount > 0 ? `• Benar ${correctCount}/${answeredCount}` : "• Belum dikerjakan"}
+                          </div>
+                        </div>
+                      </div>
+                      <span class="btn-outline px-3 py-1.5 text-xs shrink-0">Latihan →</span>
+                    </div>
+                    <div class="mt-3 h-2 rounded-full overflow-hidden" style="background:var(--surface-alt);">
+                      <div class="h-full rounded-full transition-all" style="width:${pct}%;background:var(--primary);"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        // Sedang mengerjakan bab tertentu
+        const bab = babs.find((b) => b.id === state.activeBabId);
+        const questions = (bab && bab.latihan) || [];
+        if (!bab || questions.length === 0) {
+          return `
+            <div class="card p-6 text-center">
+              <p class="text-sm mb-4" style="color:var(--text-muted);">Bank soal latihan untuk Bab ${bab ? bab.nomor : ""} sedang disiapkan.</p>
+              <button onclick="Engine.exitLatihanBab()" class="btn-primary px-4 py-2.5 text-xs">← Kembali ke Daftar Bab</button>
+            </div>
+          `;
+        }
+
+        const q = questions[state.latihanIdx];
+        const chosen = state.latihanAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+
+        return `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <button onclick="Engine.exitLatihanBab()" class="btn-outline px-3 py-1.5 text-xs">← Daftar Bab</button>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-full badge-soft">
+              Bab ${bab.nomor} • Soal ${state.latihanIdx + 1} / ${questions.length}
+            </span>
+          </div>
+
+          <!-- Progress Bar Soal -->
+          <div class="h-2 rounded-full overflow-hidden mb-4" style="background:var(--surface-alt);">
+            <div class="h-full rounded-full transition-all" style="width:${Math.round(((state.latihanIdx + 1) / questions.length) * 100)}%;background:var(--primary);"></div>
+          </div>
+
+          <div class="card p-5 sm:p-6">
+            <div class="text-xs font-bold mb-2" style="color:var(--text-muted);">${escapeHtml(bab.judul)}</div>
+            <div class="scalable-text font-semibold mb-3">${escapeHtml(q.soal)}</div>
+
+            ${renderMediaBlock(q, false)}
+
+            <!-- Pilihan Jawaban -->
+            <div class="space-y-2.5 mt-4">
+              ${(q.opsi || []).map((teks, idx) => {
+                let cls = "option-btn";
+                let badgeBg = "background:var(--surface-alt);color:var(--text);";
+                if (isAnswered) {
+                  if (idx === q.kunci) {
+                    cls += " correct";
+                    badgeBg = "background:var(--success);color:#FFFFFF;";
+                  } else if (idx === chosen) {
+                    cls += " wrong";
+                    badgeBg = "background:var(--danger);color:#FFFFFF;";
+                  }
+                }
+                return `
+                  <button onclick="Engine.answerLatihan('${escapeAttr(q.id)}', ${idx})" ${isAnswered ? "disabled" : ""} class="${cls}">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0" style="${badgeBg}">
+                      ${HURUF[idx]}
+                    </span>
+                    <span class="scalable-text text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(teks)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Feedback & Pembahasan 2 Bagian -->
+            ${isAnswered ? `
+              <div class="mt-4 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2" style="background:${chosen === q.kunci ? 'var(--success-bg)' : 'var(--danger-bg)'};color:${chosen === q.kunci ? 'var(--success)' : 'var(--danger)'};">
+                <span>${chosen === q.kunci ? "🎉 Tepat sekali! Pemahamanmu mantap." : `💡 Belum tepat. Jawaban benar adalah ${HURUF[q.kunci]}.`}</span>
+              </div>
+              ${renderPembahasanBlock(q)}
+            ` : ""}
+
+            <!-- Navigasi Soal -->
+            <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t" style="border-color:var(--border);">
+              <button onclick="Engine.stepLatihan(-1)" ${state.latihanIdx === 0 ? "disabled" : ""} class="btn-outline px-4 py-2.5 text-xs sm:text-sm">
+                ← Sebelumnya
+              </button>
+              ${state.latihanIdx < questions.length - 1 ? `
+                <button onclick="Engine.stepLatihan(1)" class="btn-primary px-5 py-2.5 text-xs sm:text-sm">
+                  Soal Berikutnya →
+                </button>
+              ` : `
+                <button onclick="Engine.exitLatihanBab(true)" class="btn-primary px-5 py-2.5 text-xs sm:text-sm">
+                  Selesai Bab Ini ✓
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      // ================= TAB 2: RINGKASAN MATERI FLEKSIBEL =================
+      function renderMateriTab(pkg) {
+        const babs = pkg.bab || [];
+        if (babs.length === 0) {
+          return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Ringkasan materi belum tersedia.</div>`;
+        }
+        if (!state.materiBabId || !babs.some((b) => b.id === state.materiBabId)) {
+          state.materiBabId = babs[0].id;
+          state.materiCardIdx = 0;
+        }
+        const bab = babs.find((b) => b.id === state.materiBabId);
+        const cards = (bab && bab.materi) || [];
+        const readCount = cards.filter((_, i) => progress.readMateri[`${pkg.id}|${bab.id}|${i}`]).length;
+        const pct = cards.length > 0 ? Math.round((readCount / cards.length) * 100) : 0;
+
+        return `
+          <!-- Selector Bab Horizontal -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
+            ${babs.map((b) => {
+              const active = b.id === bab.id;
+              return `
+                <button onclick="Engine.selectMateriBab('${escapeAttr(b.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border transition" style="${active ? 'background:var(--primary);color:#FFFFFF;border-color:var(--primary);' : 'background:var(--surface);color:var(--text);border-color:var(--border);'}">
+                  Bab ${b.nomor}: ${escapeHtml(b.judul)}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Header Progres & Pengalih Mode Kartu / Baca Semua -->
+          <div class="card p-4 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+              <div>
+                <div class="text-xs font-bold" style="color:var(--primary);">Progres Baca Bab ${bab.nomor}</div>
+                <div class="text-xs" style="color:var(--text-muted);">${readCount} dari ${cards.length} kartu ditandai paham (${pct}%)</div>
+              </div>
+              <div class="flex gap-1 p-1 rounded-xl" style="background:var(--surface-alt);border:1px solid var(--border);">
+                <button onclick="Engine.setMateriMode('card')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.materiMode === 'card' ? 'text-white' : ''}" style="${state.materiMode === 'card' ? 'background:var(--primary);' : 'color:var(--text-muted);'}">
+                  Mode Kartu
+                </button>
+                <button onclick="Engine.setMateriMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.materiMode === 'all' ? 'text-white' : ''}" style="${state.materiMode === 'all' ? 'background:var(--primary);' : 'color:var(--text-muted);'}">
+                  Baca Semua
+                </button>
+              </div>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background:var(--surface-alt);">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%;background:var(--success);"></div>
+            </div>
+          </div>
+
+          ${cards.length === 0 ? `
+            <div class="card p-6 text-center text-sm" style="color:var(--text-muted);">
+              Ringkasan materi untuk Bab ${bab.nomor} sedang disiapkan.
+            </div>
+          ` : state.materiMode === "card"
+            ? renderSingleMateriCard(pkg, bab, cards)
+            : cards.map((c, idx) => renderMateriCardHtml(pkg, bab, c, idx, cards.length, false)).join("")
+          }
+        `;
+      }
+
+      function renderSingleMateriCard(pkg, bab, cards) {
+        if (state.materiCardIdx >= cards.length) state.materiCardIdx = 0;
+        const c = cards[state.materiCardIdx];
+        return `
+          ${renderMateriCardHtml(pkg, bab, c, state.materiCardIdx, cards.length, true)}
+          <div class="flex items-center justify-between gap-3 mt-4">
+            <button onclick="Engine.stepMateriCard(-1)" ${state.materiCardIdx === 0 ? "disabled" : ""} class="btn-outline px-4 py-2.5 text-xs sm:text-sm">
+              ← Kartu Sebelumnya
+            </button>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">
+              ${state.materiCardIdx + 1} / ${cards.length}
+            </span>
+            <button onclick="Engine.stepMateriCard(1)" ${state.materiCardIdx >= cards.length - 1 ? "disabled" : ""} class="btn-primary px-4 py-2.5 text-xs sm:text-sm">
+              Kartu Berikutnya →
+            </button>
+          </div>
+        `;
+      }
+
+      function renderMateriCardHtml(pkg, bab, card, idx, total, isSingle) {
+        const key = `${pkg.id}|${bab.id}|${idx}`;
+        const isDone = !!progress.readMateri[key];
+
+        return `
+          <article class="card p-5 sm:p-6 ${isSingle ? '' : 'mb-4'}">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold mb-1.5 badge-soft">
+                  Kartu ${idx + 1} dari ${total}
+                </span>
+                <h4 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(card.judul)}</h4>
+              </div>
+              <button onclick="Engine.toggleReadMateri('${escapeAttr(pkg.id)}','${escapeAttr(bab.id)}',${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition" style="${isDone ? 'background:var(--success-bg);color:var(--success);border-color:var(--success);' : 'background:var(--surface-alt);color:var(--text-muted);border-color:var(--border);'}">
+                ${isDone ? "Paham ✓" : "Tandai Paham"}
+              </button>
+            </div>
+
+            ${renderMediaBlock(card)}
+
+            <div class="rich-content scalable-text mt-2">
+              ${card.isi || ""}
+            </div>
+
+            ${card.catatan ? `
+              <div class="highlight-box mt-4">
+                <div class="text-xs font-extrabold uppercase tracking-wide mb-1" style="color:var(--accent-text);">
+                  💡 Catatan Penting
+                </div>
+                <div class="text-xs sm:text-sm font-medium leading-relaxed">
+                  ${escapeHtml(card.catatan)}
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }
+
+      // ================= TAB 3: PREDIKSI SAS DINAMIS =================
+      function renderSasTab(pkg) {
+        const babs = (pkg.bab || []).filter((b) => b.sas && b.sas.length > 0);
+        if (babs.length === 0) {
+          return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Bank soal Prediksi SAS untuk mapel ini sedang disiapkan.</div>`;
+        }
+
+        // 1. Layar Hasil SAS
+        if (state.sasFinished && state.sasResult) {
+          const res = state.sasResult;
+          const badgeColor = res.score >= 80 ? "var(--success)" : res.score >= 60 ? "var(--accent-text)" : "var(--danger)";
+          const msg = res.score >= 80
+            ? "Luar biasa! Kamu sudah sangat siap menghadapi SAS."
+            : res.score >= 60
+              ? "Bagus! Pelajari ulang bab yang nilainya masih di bawah 75."
+              : "Tetap semangat! Buka kembali Ringkasan Materi pada bab yang masih lemah.";
+
+          return `
+            <div class="card p-6 text-center mb-5">
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:var(--text-muted);">Hasil Simulasi Prediksi SAS</div>
+              <div class="text-5xl font-extrabold my-2" style="color:${badgeColor};">${res.score}</div>
+              <div class="text-sm font-bold mb-1">Benar ${res.correct} dari ${res.total} Soal</div>
+              <p class="text-xs sm:text-sm max-w-md mx-auto mb-5" style="color:var(--text-muted);">${msg}</p>
+              <div class="flex flex-wrap justify-center gap-2.5">
+                <button onclick="Engine.toggleSasReview()" class="btn-primary px-5 py-2.5 text-xs sm:text-sm">
+                  ${state.sasShowReview ? "Sembunyikan Pembahasan" : "📖 Lihat Review Pembahasan"}
+                </button>
+                <button onclick="Engine.resetSasSetup()" class="btn-outline px-4 py-2.5 text-xs sm:text-sm">
+                  ↻ Ulangi / Pilih Bab Lain
+                </button>
+              </div>
+            </div>
+
+            <!-- Rincian Skor per Bab -->
+            <div class="card p-5 mb-5">
+              <h4 class="text-sm font-extrabold mb-3">Rincian Penguasaan per Bab</h4>
+              <div class="space-y-3">
+                ${res.perBab.map((item) => {
+                  const p = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+                  const barCol = p >= 80 ? "var(--success)" : p >= 60 ? "#E5A93C" : "var(--danger)";
+                  return `
+                    <div>
+                      <div class="flex justify-between text-xs font-bold mb-1">
+                        <span>Bab ${item.nomor}: ${escapeHtml(item.judul)}</span>
+                        <span>${item.correct}/${item.total} (${p}%)</span>
+                      </div>
+                      <div class="h-2.5 rounded-full overflow-hidden" style="background:var(--surface-alt);">
+                        <div class="h-full rounded-full" style="width:${p}%;background:${barCol};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Review Pembahasan Lengkap -->
+            ${state.sasShowReview ? `
+              <div class="space-y-4">
+                <h4 class="text-base font-extrabold">Review Pembahasan Lengkap</h4>
+                ${state.sasQuestions.map((q, idx) => {
+                  const chosen = state.sasAnswers[q.id];
+                  const isCorrect = chosen === q.kunci;
+                  return `
+                    <div class="card p-5">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold badge-soft px-2.5 py-1 rounded-full">
+                          Soal ${idx + 1} • Bab ${q._babNomor}
+                        </span>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'};color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+                          ${isCorrect ? "✓ Benar" : chosen === undefined ? "− Kosong" : "✕ Salah"}
+                        </span>
+                      </div>
+                      <div class="scalable-text font-semibold mb-2">${escapeHtml(q.soal)}</div>
+                      ${renderMediaBlock(q)}
+                      <div class="text-xs sm:text-sm space-y-1 my-3 p-3 rounded-xl" style="background:var(--surface-alt);">
+                        <div>Jawabanmu: <strong>${chosen !== undefined ? `${HURUF[chosen]}. ${escapeHtml(q.opsi[chosen])}` : "Tidak dijawab"}</strong></div>
+                        <div style="color:var(--success);">Kunci Jawaban: <strong>${HURUF[q.kunci]}. ${escapeHtml(q.opsi[q.kunci])}</strong></div>
+                      </div>
+                      ${renderPembahasanBlock(q)}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
+          `;
+        }
+
+        // 2. Layar Sedang Mengerjakan Ujian SAS
+        if (state.sasActive) {
+          const q = state.sasQuestions[state.sasIdx];
+          const chosen = state.sasAnswers[q.id];
+          const isDoubt = !!state.sasDoubt[q.id];
+          const answeredTotal = Object.keys(state.sasAnswers).length;
+
+          return `
+            <!-- Header Ujian + Timer -->
+            <div class="card p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-white" style="background:var(--primary);">
+                  Soal ${state.sasIdx + 1} / ${state.sasQuestions.length}
+                </span>
+                <span class="text-xs font-semibold" style="color:var(--text-muted);">
+                  Terjawab: ${answeredTotal}/${state.sasQuestions.length}
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="sas-timer-display" class="px-3 py-1 rounded-lg text-xs font-extrabold" style="background:var(--highlight-bg);color:var(--accent-text);border:1px solid var(--highlight-border);">
+                  ⏱ ${formatTimer(state.sasTimeLeft)}
+                </span>
+                <button onclick="Engine.confirmFinishSas()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background:var(--success);">
+                  Kumpulkan ✓
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div class="card p-5 sm:p-6 mb-4">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold" style="color:var(--primary);">Bab ${q._babNomor}: ${escapeHtml(q._babJudul)}</span>
+                <button onclick="Engine.toggleSasDoubt('${escapeAttr(q.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition" style="${isDoubt ? 'background:#FEF3C7;color:#92400E;border-color:#F59E0B;' : 'background:var(--surface-alt);color:var(--text-muted);border-color:var(--border);'}">
+                  ${isDoubt ? "🚩 Ragu-ragu" : "Tandai Ragu"}
+                </button>
+              </div>
+
+              <div class="scalable-text font-semibold mb-3">${escapeHtml(q.soal)}</div>
+              ${renderMediaBlock(q, false)}
+
+
+              <div class="space-y-2.5 mt-4">
+                ${(q.opsi || []).map((teks, idx) => {
+                  const selected = chosen === idx;
+                  return `
+                    <button onclick="Engine.answerSas('${escapeAttr(q.id)}', ${idx})" class="option-btn ${selected ? 'selected' : ''}">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0" style="${selected ? 'background:var(--primary);color:#FFFFFF;' : 'background:var(--surface-alt);color:var(--text);'}">
+                        ${HURUF[idx]}
+                      </span>
+                      <span class="scalable-text text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(teks)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t" style="border-color:var(--border);">
+                <button onclick="Engine.stepSas(-1)" ${state.sasIdx === 0 ? "disabled" : ""} class="btn-outline px-4 py-2.5 text-xs sm:text-sm">
+                  ← Sebelumnya
+                </button>
+                ${state.sasIdx < state.sasQuestions.length - 1 ? `
+                  <button onclick="Engine.stepSas(1)" class="btn-primary px-5 py-2.5 text-xs sm:text-sm">
+                    Berikutnya →
+                  </button>
+                ` : `
+                  <button onclick="Engine.confirmFinishSas()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white" style="background:var(--success);">
+                    Selesai &amp; Lihat Nilai ✓
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Navigator Nomor Soal -->
+            <div class="card p-4">
+              <div class="text-xs font-bold mb-2.5" style="color:var(--text-muted);">Navigator Soal</div>
+              <div class="flex flex-wrap gap-2">
+                ${state.sasQuestions.map((item, i) => {
+                  const active = i === state.sasIdx;
+                  const ans = state.sasAnswers[item.id] !== undefined;
+                  const dbt = !!state.sasDoubt[item.id];
+                  let st = "background:var(--surface-alt);color:var(--text);border-color:var(--border);";
+                  if (dbt) st = "background:#FEF3C7;color:#92400E;border-color:#F59E0B;";
+                  else if (ans) st = "background:var(--primary);color:#FFFFFF;border-color:var(--primary);";
+                  if (active) st += "box-shadow:0 0 0 2.5px var(--accent);";
+                  return `
+                    <button onclick="Engine.jumpSas(${i})" class="w-9 h-9 rounded-xl text-xs font-extrabold border transition" style="${st}">
+                      ${i + 1}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. Layar Setup: Pilih Bab yang Diujikan di Sekolah
+        if (state.sasSelectedBabIds.length === 0) {
+          state.sasSelectedBabIds = babs.map((b) => b.id);
+        }
+        const selectedBabs = babs.filter((b) => state.sasSelectedBabIds.includes(b.id));
+        const totalQuestions = selectedBabs.reduce((acc, b) => acc + b.sas.length, 0);
+        const estMinutes = Math.max(1, Math.ceil(totalQuestions * APP_CONFIG.sasMinutesPerQuestion));
+
+        return `
+          <div class="card p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold mb-1">Atur Simulasi Prediksi SAS</h3>
+                <p class="text-xs sm:text-sm" style="color:var(--text-muted);">
+                  Centang topik/bab yang diujikan di sekolahmu. Jumlah soal dan waktu ujian otomatis menyesuaikan pilihanmu.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold" style="color:var(--primary);">Pilih Bab (${selectedBabs.length}/${babs.length} dipilih)</span>
+              <button onclick="Engine.toggleAllSasBabs()" class="text-xs font-bold underline" style="color:var(--primary);">
+                ${selectedBabs.length === babs.length ? "Hapus Semua" : "Pilih Semua"}
+              </button>
+            </div>
+
+            <div class="space-y-2.5 mb-5">
+              ${babs.map((b) => {
+                const checked = state.sasSelectedBabIds.includes(b.id);
+                return `
+                  <label onclick="Engine.toggleSasBab('${escapeAttr(b.id)}')" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border cursor-pointer transition" style="${checked ? 'background:var(--primary-soft);border-color:var(--primary);' : 'background:var(--surface);border-color:var(--border);'}">
+                    <div class="flex items-center gap-3">
+                      <div class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold border" style="${checked ? 'background:var(--primary);color:#FFFFFF;border-color:var(--primary);' : 'background:var(--surface);border-color:var(--border);'}">
+                        ${checked ? "✓" : ""}
+                      </div>
+                      <div>
+                        <div class="text-xs sm:text-sm font-bold">Bab ${b.nomor}: ${escapeHtml(b.judul)}</div>
+                        <div class="text-[11px]" style="color:var(--text-muted);">${b.sas.length} soal prediksi SAS</div>
+                      </div>
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Ringkasan Paket Simulasi -->
+            <div class="card-alt p-4 mb-5 grid grid-cols-2 gap-3 text-center">
+              <div>
+                <div class="text-xs" style="color:var(--text-muted);">Total Soal Muncul</div>
+                <div class="text-xl font-extrabold" style="color:var(--primary);">${totalQuestions} Soal</div>
+              </div>
+              <div>
+                <div class="text-xs" style="color:var(--text-muted);">Estimasi Waktu</div>
+                <div class="text-xl font-extrabold" style="color:var(--primary);">${estMinutes} Menit</div>
+              </div>
+            </div>
+
+            <button onclick="Engine.startSasExam()" ${totalQuestions === 0 ? "disabled" : ""} class="btn-primary w-full py-3.5 text-sm">
+              🎯 Mulai Simulasi Prediksi SAS (${totalQuestions} Soal)
+            </button>
+          </div>
+        `;
+      }
+
+      // ================= TAB 4: ANALISIS BELAJAR =================
+      function renderAnalisisTab(pkg) {
+        const babs = pkg.bab || [];
+        const pkgHistory = progress.sasHistory.filter((h) => h.pkgId === pkg.id);
+
+        // Hitung performa gabungan (Latihan + SAS) per bab
+        const babMetrics = babs.map((b) => {
+          const statKey = `${pkg.id}|${b.id}`;
+          const ansMap = (progress.latihanStats[statKey] && progress.latihanStats[statKey].answered) || {};
+          const latTotal = Object.keys(ansMap).length;
+          const latCorrect = Object.values(ansMap).filter(Boolean).length;
+
+          let sasTotal = 0;
+          let sasCorrect = 0;
+          pkgHistory.forEach((h) => {
+            const found = (h.perBab || []).find((x) => x.babId === b.id);
+            if (found) {
+              sasTotal += found.total;
+              sasCorrect += found.correct;
+            }
+          });
+
+          const totalTried = latTotal + sasTotal;
+          const totalCorrect = latCorrect + sasCorrect;
+          const accuracy = totalTried > 0 ? Math.round((totalCorrect / totalTried) * 100) : null;
+
+          const materiCards = (b.materi || []).length;
+          const materiRead = (b.materi || []).filter((_, i) => progress.readMateri[`${pkg.id}|${b.id}|${i}`]).length;
+
+          return {
+            bab: b,
+            totalTried,
+            totalCorrect,
+            accuracy,
+            materiCards,
+            materiRead
+          };
+        });
+
+        const triedBabs = babMetrics.filter((m) => m.accuracy !== null);
+        const avgAcc = triedBabs.length > 0
+          ? Math.round(triedBabs.reduce((a, b) => a + b.accuracy, 0) / triedBabs.length)
+          : 0;
+
+        // Urutkan dari bab terlemah ke terkuat
+        const sortedMetrics = [...babMetrics].sort((a, b) => {
+          if (a.accuracy === null && b.accuracy === null) return a.bab.nomor - b.bab.nomor;
+          if (a.accuracy === null) return 1;
+          if (b.accuracy === null) return -1;
+          return a.accuracy - b.accuracy;
+        });
+
+        const weakest = triedBabs.length > 0 ? sortedMetrics[0] : null;
+
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <div class="card p-4 text-center">
+              <div class="text-xs mb-1" style="color:var(--text-muted);">Rata-rata Akurasi</div>
+              <div class="text-2xl font-extrabold" style="color:var(--primary);">${triedBabs.length > 0 ? avgAcc + "%" : "-"}</div>
+            </div>
+            <div class="card p-4 text-center">
+              <div class="text-xs mb-1" style="color:var(--text-muted);">Simulasi SAS</div>
+              <div class="text-2xl font-extrabold" style="color:var(--primary);">${pkgHistory.length}x</div>
+            </div>
+            <div class="card p-4 text-center col-span-2 sm:col-span-1">
+              <div class="text-xs mb-1" style="color:var(--text-muted);">Status Kesiapan</div>
+              <div class="text-base font-extrabold pt-1" style="color:${avgAcc >= 80 ? 'var(--success)' : avgAcc >= 60 ? 'var(--accent-text)' : 'var(--primary)'};">
+                ${triedBabs.length === 0 ? "Mulai Latihan" : avgAcc >= 80 ? "Sangat Siap 🌟" : avgAcc >= 60 ? "Cukup Siap 👍" : "Perlu Penguatan 💪"}
+              </div>
+            </div>
+          </div>
+
+          ${weakest && weakest.accuracy < 80 ? `
+            <div class="highlight-box mb-5">
+              <div class="text-xs font-extrabold uppercase tracking-wide mb-1" style="color:var(--accent-text);">
+                🎯 Rekomendasi Fokus Belajar
+              </div>
+              <p class="text-xs sm:text-sm font-medium mb-2.5">
+                <strong>Bab ${weakest.bab.nomor}: ${escapeHtml(weakest.bab.judul)}</strong> saat ini memiliki akurasi terendah (<strong>${weakest.accuracy}%</strong>). Yuk baca ulang ringkasan materinya lalu ulangi latihannya!
+              </p>
+              <button onclick="Engine.jumpToMateri('${escapeAttr(weakest.bab.id)}')" class="btn-primary px-3.5 py-2 text-xs">
+                Buka Materi Bab ${weakest.bab.nomor} →
+              </button>
+            </div>
+          ` : ""}
+
+          <!-- Peta Penguasaan per Bab -->
+          <div class="card p-5 mb-5">
+            <h4 class="text-sm font-extrabold mb-3">Peta Penguasaan Bab (Terlemah → Terkuat)</h4>
+            <div class="space-y-3.5">
+              ${sortedMetrics.map((m) => {
+                const barW = m.accuracy !== null ? m.accuracy : 0;
+                const barCol = m.accuracy === null ? "var(--border)" : m.accuracy >= 80 ? "var(--success)" : m.accuracy >= 60 ? "#E5A93C" : "var(--danger)";
+                return `
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1">
+                      <span>Bab ${m.bab.nomor}: ${escapeHtml(m.bab.judul)}</span>
+                      <span>${m.accuracy !== null ? `${m.accuracy}% (${m.totalCorrect}/${m.totalTried})` : "Belum ada data"}</span>
+                    </div>
+                    <div class="h-2.5 rounded-full overflow-hidden mb-1" style="background:var(--surface-alt);">
+                      <div class="h-full rounded-full" style="width:${barW}%;background:${barCol};"></div>
+                    </div>
+                    <div class="text-[11px]" style="color:var(--text-muted);">
+                      Materi terbaca: ${m.materiRead}/${m.materiCards} kartu
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Riwayat SAS -->
+          <div class="card p-5 mb-5">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-extrabold">Riwayat Prediksi SAS</h4>
+              ${(triedBabs.length > 0 || pkgHistory.length > 0) ? `
+                <button onclick="Engine.resetPackageProgress('${escapeAttr(pkg.id)}')" class="text-xs font-bold" style="color:var(--danger);">
+                  Reset Progres Mapel
+                </button>
+              ` : ""}
+            </div>
+            ${pkgHistory.length === 0 ? `
+              <p class="text-xs" style="color:var(--text-muted);">Belum ada riwayat simulasi Prediksi SAS untuk mapel ini.</p>
+            ` : `
+              <div class="space-y-2">
+                ${pkgHistory.slice().reverse().slice(0, 6).map((h) => `
+                  <div class="flex items-center justify-between p-3 rounded-xl text-xs" style="background:var(--surface-alt);">
+                    <div>
+                      <div class="font-bold">Nilai ${h.score} (${h.correct}/${h.total} benar)</div>
+                      <div style="color:var(--text-muted);">${formatDateShort(h.date)} • ${h.perBab.length} bab dipilih</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full font-extrabold" style="background:${h.score >= 75 ? 'var(--success-bg)' : 'var(--highlight-bg)'};color:${h.score >= 75 ? 'var(--success)' : 'var(--accent-text)'};">
+                      ${h.score >= 75 ? "Tuntas" : "Latih Lagi"}
+                    </span>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // ================= AKSI PENGGUNA =================
+      function init() {
+        loadProgress();
+        mergePackages();
+        setupBranding();
+        applyThemeAndPrefs();
+
+        // Event delegation untuk fitur Zoom Lightbox pada semua gambar/SVG
+        document.addEventListener("click", (e) => {
+          const target = e.target.closest(".zoomable-media");
+          if (!target) return;
+          openLightbox(target);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeLightbox();
+            closeLockModal();
+          }
+        });
+
+        render();
+      }
+
+      function openLightbox(mediaEl) {
+        const modal = document.getElementById("lightbox-modal");
+        const content = document.getElementById("lightbox-content");
+        const capEl = document.getElementById("lightbox-caption");
+        if (!modal || !content) return;
+
+        // Salin visual bersih tanpa lencana zoom-hint
+        const clone = mediaEl.cloneNode(true);
+        const hint = clone.querySelector(".zoom-hint");
+        if (hint) hint.remove();
+        const img = clone.querySelector("img");
+        if (img) {
+          img.style.maxHeight = "68vh";
+          img.style.maxWidth = "100%";
+        }
+        const svg = clone.querySelector("svg");
+        if (svg) {
+          svg.style.width = "100%";
+          svg.style.maxWidth = "680px";
+          svg.style.height = "auto";
+        }
+
+        content.innerHTML = clone.innerHTML;
+        const caption = mediaEl.getAttribute("data-caption") || "";
+        if (caption) {
+          capEl.textContent = caption;
+          capEl.classList.remove("hidden");
+        } else {
+          capEl.classList.add("hidden");
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeLightbox() {
+        const modal = document.getElementById("lightbox-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openLockModal(pkg) {
+        const modal = document.getElementById("lock-modal");
+        document.getElementById("lock-modal-title").textContent = `Paket ${pkg.mapel} ${pkg.kelas} Belum Terbuka`;
+        document.getElementById("lock-modal-desc").textContent = APP_CONFIG.lockModalDesc;
+        const link = document.getElementById("lock-modal-link");
+        link.href = pkg.lynkUrl || APP_CONFIG.storeUrl;
+        link.textContent = APP_CONFIG.lockButtonText;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeLockModal() {
+        const modal = document.getElementById("lock-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      return {
+        init,
+        closeLightbox,
+        closeLockModal,
+        toggleDark() {
+          state.dark = !state.dark;
+          saveProgress();
+          applyThemeAndPrefs();
+          showToast(state.dark ? "Mode Malam Ramah Mata aktif" : "Mode Terang aktif", state.dark ? "🌙" : "☀️");
+        },
+        changeFont(delta) {
+          state.fontScale = Math.min(1.28, Math.max(0.86, +(state.fontScale + delta).toFixed(2)));
+          saveProgress();
+          applyThemeAndPrefs();
+        },
+        setHomeFilter(f) {
+          state.homeFilter = f;
+          render();
+        },
+        goHome() {
+          stopSasTimer();
+          state.view = "home";
+          state.activeBabId = null;
+          state.sasActive = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        openPackage(pkgId) {
+          const pkg = getPkg(pkgId);
+          if (!pkg) return;
+          if (!isUnlocked(pkgId)) {
+            openLockModal(pkg);
+            return;
+          }
+          stopSasTimer();
+          state.view = "package";
+          state.pkgId = pkgId;
+          state.tab = "latihan";
+          state.activeBabId = null;
+          state.materiBabId = pkg.bab && pkg.bab[0] ? pkg.bab[0].id : null;
+          state.materiCardIdx = 0;
+          state.sasSelectedBabIds = (pkg.bab || []).filter((b) => b.sas && b.sas.length > 0).map((b) => b.id);
+          state.sasActive = false;
+          state.sasFinished = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        switchTab(tabId) {
+          if (state.sasActive && tabId !== "sas") {
+            if (!confirm("Simulasi SAS sedang berlangsung. Yakin ingin keluar dari ujian?")) return;
+            stopSasTimer();
+            state.sasActive = false;
+          }
+          state.tab = tabId;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        // Latihan Bab
+        startLatihanBab(babId) {
+          state.activeBabId = babId;
+          state.latihanIdx = 0;
+          state.latihanAnswers = {};
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        exitLatihanBab(doneToast = false) {
+          state.activeBabId = null;
+          if (doneToast) showToast("Keren! Latihan bab ini selesai.", "🎉");
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        answerLatihan(qId, idx) {
+          const pkg = getPkg();
+          const bab = pkg.bab.find((b) => b.id === state.activeBabId);
+          const q = bab.latihan.find((item) => item.id === qId);
+          if (!q || state.latihanAnswers[qId] !== undefined) return;
+
+          state.latihanAnswers[qId] = idx;
+          const statKey = `${pkg.id}|${bab.id}`;
+          if (!progress.latihanStats[statKey]) progress.latihanStats[statKey] = { answered: {} };
+          progress.latihanStats[statKey].answered[qId] = (idx === q.kunci);
+          saveProgress();
+          render();
+        },
+        stepLatihan(dir) {
+          const pkg = getPkg();
+          const bab = pkg.bab.find((b) => b.id === state.activeBabId);
+          if (!bab) return;
+          const next = state.latihanIdx + dir;
+          if (next >= 0 && next < bab.latihan.length) {
+            state.latihanIdx = next;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        },
+        // Ringkasan Materi
+        selectMateriBab(babId) {
+          state.materiBabId = babId;
+          state.materiCardIdx = 0;
+          render();
+        },
+        setMateriMode(mode) {
+          state.materiMode = mode;
+          render();
+        },
+        stepMateriCard(dir) {
+          const pkg = getPkg();
+          const bab = pkg.bab.find((b) => b.id === state.materiBabId);
+          if (!bab) return;
+          const next = state.materiCardIdx + dir;
+          if (next >= 0 && next < bab.materi.length) {
+            state.materiCardIdx = next;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        },
+        toggleReadMateri(pkgId, babId, idx) {
+          const key = `${pkgId}|${babId}|${idx}`;
+          if (progress.readMateri[key]) {
+            delete progress.readMateri[key];
+          } else {
+            progress.readMateri[key] = true;
+            showToast("Kartu materi ditandai paham!", "✓");
+          }
+          saveProgress();
+          render();
+        },
+        jumpToMateri(babId) {
+          state.tab = "materi";
+          state.materiBabId = babId;
+          state.materiCardIdx = 0;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        // Prediksi SAS
+        toggleSasBab(babId) {
+          if (state.sasSelectedBabIds.includes(babId)) {
+            state.sasSelectedBabIds = state.sasSelectedBabIds.filter((id) => id !== babId);
+          } else {
+            state.sasSelectedBabIds.push(babId);
+          }
+          render();
+        },
+        toggleAllSasBabs() {
+          const pkg = getPkg();
+          const babs = (pkg.bab || []).filter((b) => b.sas && b.sas.length > 0);
+          if (state.sasSelectedBabIds.length === babs.length) {
+            state.sasSelectedBabIds = [];
+          } else {
+            state.sasSelectedBabIds = babs.map((b) => b.id);
+          }
+          render();
+        },
+        startSasExam() {
+          const pkg = getPkg();
+          const selectedBabs = (pkg.bab || []).filter((b) => state.sasSelectedBabIds.includes(b.id) && b.sas && b.sas.length > 0);
+          const pool = [];
+          selectedBabs.forEach((b) => {
+            b.sas.forEach((q) => {
+              pool.push(Object.assign({}, q, {
+                _babId: b.id,
+                _babNomor: b.nomor,
+                _babJudul: b.judul
+              }));
+            });
+          });
+          if (pool.length === 0) return;
+
+          state.sasQuestions = pool;
+          state.sasIdx = 0;
+          state.sasAnswers = {};
+          state.sasDoubt = {};
+          state.sasFinished = false;
+          state.sasShowReview = false;
+          state.sasActive = true;
+          state.sasTimeLeft = Math.max(60, Math.ceil(pool.length * APP_CONFIG.sasMinutesPerQuestion * 60));
+
+          stopSasTimer();
+          state.sasTimerId = setInterval(() => {
+            state.sasTimeLeft--;
+            const el = document.getElementById("sas-timer-display");
+            if (el) el.textContent = `⏱ ${formatTimer(state.sasTimeLeft)}`;
+            if (state.sasTimeLeft <= 0) {
+              Engine.finishSasExam();
+              showToast("Waktu habis! Jawaban otomatis dikumpulkan.", "⏱");
+            }
+          }, 1000);
+
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        answerSas(qId, idx) {
+          state.sasAnswers[qId] = idx;
+          render();
+        },
+        toggleSasDoubt(qId) {
+          state.sasDoubt[qId] = !state.sasDoubt[qId];
+          render();
+        },
+        stepSas(dir) {
+          const next = state.sasIdx + dir;
+          if (next >= 0 && next < state.sasQuestions.length) {
+            state.sasIdx = next;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        },
+        jumpSas(idx) {
+          state.sasIdx = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        confirmFinishSas() {
+          const unanswered = state.sasQuestions.length - Object.keys(state.sasAnswers).length;
+          const msg = unanswered > 0
+            ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengumpulkan sekarang?`
+            : "Yakin ingin mengumpulkan semua jawaban Prediksi SAS?";
+          if (!confirm(msg)) return;
+          this.finishSasExam();
+        },
+        finishSasExam() {
+          stopSasTimer();
+          const pkg = getPkg();
+          let correct = 0;
+          const perBabMap = new Map();
+
+          state.sasQuestions.forEach((q) => {
+            if (!perBabMap.has(q._babId)) {
+              perBabMap.set(q._babId, {
+                babId: q._babId,
+                nomor: q._babNomor,
+                judul: q._babJudul,
+                correct: 0,
+                total: 0
+              });
+            }
+            const rec = perBabMap.get(q._babId);
+            rec.total++;
+            if (state.sasAnswers[q.id] === q.kunci) {
+              correct++;
+              rec.correct++;
+            }
+          });
+
+          const total = state.sasQuestions.length;
+          const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+          const result = {
+            pkgId: pkg.id,
+            date: new Date().toISOString(),
+            score,
+            total,
+            correct,
+            perBab: Array.from(perBabMap.values())
+          };
+
+          state.sasResult = result;
+          state.sasActive = false;
+          state.sasFinished = true;
+          progress.sasHistory.push(result);
+          saveProgress();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        toggleSasReview() {
+          state.sasShowReview = !state.sasShowReview;
+          render();
+        },
+        resetSasSetup() {
+          stopSasTimer();
+          state.sasActive = false;
+          state.sasFinished = false;
+          state.sasResult = null;
+          render();
+        },
+        resetPackageProgress(pkgId) {
+          if (!confirm("Reset semua progres latihan, materi terbaca, dan riwayat SAS untuk mapel ini?")) return;
+          Object.keys(progress.readMateri).forEach((k) => {
+            if (k.startsWith(pkgId + "|")) delete progress.readMateri[k];
+          });
+          Object.keys(progress.latihanStats).forEach((k) => {
+            if (k.startsWith(pkgId + "|")) delete progress.latihanStats[k];
+          });
+          progress.sasHistory = progress.sasHistory.filter((h) => h.pkgId !== pkgId);
+          saveProgress();
+          showToast("Progres mapel berhasil direset.", "↻");
+          render();
+        }
+      };
+    })();
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => Engine.init());
+    } else {
+      Engine.init();
+    }
+  </script>
+</body>
+</html>
