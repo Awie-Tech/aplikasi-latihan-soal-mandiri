@@ -449,16 +449,49 @@
   </div>
 
   <!-- ======================================================================
-       TEMPAT MEMANGGIL FILE DATA EKSTERNAL (CONTOH: data-ipas-6.js)
-       Saat file data mapel sudah jadi di folder yang sama, hapus tanda
-       komentar pada baris di bawah ini atau tambahkan sesuai nama filemu:
+       DAFTAR 24 FILE DATA MAPEL (SUDAH TERDAFTAR PERMANEN)
+       File yang belum diunggah akan otomatis dilewati tanpa error di layar.
+       Saat file baru selesai dibuat, cukup unggah file .js-nya saja ke GitHub!
        ====================================================================== -->
-   <script src="data-ipas-6.js"></script>
-   <script src="data-ipas-5.js"></script>
+  <!-- JENJANG SD: KELAS 4 -->
+  <script src="data-bindo-4.js"></script>
+  <script src="data-mat-4.js"></script>
+  <script src="data-ipas-4.js"></script>
+  <script src="data-inggris-4.js"></script>
+
+  <!-- JENJANG SD: KELAS 5 -->
+  <script src="data-bindo-5.js"></script>
+  <script src="data-mat-5.js"></script>
+  <script src="data-ipas-5.js"></script>
+  <script src="data-inggris-5.js"></script>
+
+  <!-- JENJANG SD: KELAS 6 -->
+  <script src="data-bindo-6.js"></script>
+  <script src="data-mat-6.js"></script>
+  <script src="data-ipas-6.js"></script>
+  <script src="data-inggris-6.js"></script>
+
+  <!-- JENJANG SMP: KELAS 7 -->
+  <script src="data-bindo-7.js"></script>
+  <script src="data-mat-7.js"></script>
+  <script src="data-ipa-7.js"></script>
+  <script src="data-inggris-7.js"></script>
+
+  <!-- JENJANG SMP: KELAS 8 -->
+  <script src="data-bindo-8.js"></script>
+  <script src="data-mat-8.js"></script>
+  <script src="data-ipa-8.js"></script>
+  <script src="data-inggris-8.js"></script>
+
+  <!-- JENJANG SMP: KELAS 9 -->
+  <script src="data-bindo-9.js"></script>
+  <script src="data-mat-9.js"></script>
+  <script src="data-ipa-9.js"></script>
+  <script src="data-inggris-9.js"></script>
 
   <script>
     // =========================================================================
-    // ZONA 1: PENGATURAN MASTER & BANK DATA BAWAAN (MUDAH DIEDIT)
+    // ZONA 1: PENGATURAN MASTER & KODE AKSES PEMBELI (SUDAH LENGKAP 24 MAPEL)
     // =========================================================================
     const APP_CONFIG = {
       appTitle: "APLIKASI LATIHAN SOAL MANDIRI JENJANG SD - SMP | BU GURU ISMA",
@@ -471,33 +504,88 @@
       // Nama file logo di folder yang sama
       logoUrl: "logo-buguruisma.png",
 
-      // Ganti link di bawah dengan URL toko / halaman produk Lynk.id aslimu
+      // Link toko / halaman produk Lynk.id
       storeUrl: "https://lynk.id/buguruisma",
       lockModalDesc: "Paket ini belum terbuka di aksesmu. Dapatkan akses lengkapnya di toko resmi Bu Guru Isma di Lynk.id.",
       lockButtonText: "Buka di Lynk.id ↗",
 
-      // Buka penuh akses IPAS Kelas 6 untuk pembeli (bisa juga diisi ["ALL"] jika ada bundel mapel lain)
+      // Akses bawaan jika link dibuka TANPA ?akses=... (kosong [] = semua terkunci / mode katalog)
       unlockedIds: [],
 
-      // Dimatikan agar data contoh bawaan (IPA Kelas 9 & Matematika kosong) tidak ikut tampil
+      // =======================================================================
+      // DAFTAR KODE AKSES PEMBELI (?akses=KODE)
+      // Format link: https://awie-tech.github.io/aplikasi-latihan-soal-mandiri/?akses=KODE
+      // =======================================================================
+      accessMap: {
+        // ---------------------------------------------------------------------
+        // 1. SATUAN (1 Mapel di 1 Kelas)
+        // ---------------------------------------------------------------------
+        // SD Kelas 4
+        "bindo4-k7m":   ["bindo-4-ganjil"],
+        "mat4-p3r":     ["mat-4-ganjil"],
+        "ipas4-v8w":    ["ipas-4-ganjil"],
+        "inggris4-n2q": ["inggris-4-ganjil"],
+
+        // SD Kelas 5
+        "bindo5-h5d":   ["bindo-5-ganjil"],
+        "mat5-c9f":     ["mat-5-ganjil"],
+        "ipas5-b3t":    ["ipas-5-ganjil"],
+        "inggris5-j6z": ["inggris-5-ganjil"],
+
+        // SD Kelas 6
+        "bindo6-m4s":   ["bindo-6-ganjil"],
+        "mat6-r8y":     ["mat-6-ganjil"],
+        "ipas6-x5k":    ["ipas-6-ganjil"],
+        "inggris6-w2p": ["inggris-6-ganjil"],
+
+        // SMP Kelas 7
+        "bindo7-t9n":   ["bindo-7-ganjil"],
+        "mat7-d4v":     ["mat-7-ganjil"],
+        "ipa7-q6h":     ["ipa-7-ganjil"],
+        "inggris7-f3c": ["inggris-7-ganjil"],
+
+        // SMP Kelas 8
+        "bindo8-z7b":   ["bindo-8-ganjil"],
+        "mat8-g2m":     ["mat-8-ganjil"],
+        "ipa8-s5r":     ["ipa-8-ganjil"],
+        "inggris8-y8j": ["inggris-8-ganjil"],
+
+        // SMP Kelas 9
+        "bindo9-p6x":   ["bindo-9-ganjil"],
+        "mat9-n4k":     ["mat-9-ganjil"],
+        "ipa9-v9d":     ["ipa-9-ganjil"],
+        "inggris9-c3w": ["inggris-9-ganjil"],
+
+        // ---------------------------------------------------------------------
+        // 2. PAKET KELAS LENGKAP (Otomatis buka 4 mapel di kelas tersebut)
+        // ---------------------------------------------------------------------
+        "kls4-full-9p": ["KELAS:Kelas 4"],
+        "kls5-full-4m": ["KELAS:Kelas 5"],
+        "kls6-full-8x": ["KELAS:Kelas 6"],
+        "kls7-full-2v": ["KELAS:Kelas 7"],
+        "kls8-full-6n": ["KELAS:Kelas 8"],
+        "kls9-full-5t": ["KELAS:Kelas 9"],
+
+        // ---------------------------------------------------------------------
+        // 3. PAKET JENJANG (Otomatis buka semua mapel SD atau semua mapel SMP)
+        // ---------------------------------------------------------------------
+        "sd-lengkap-7a":  ["JENJANG:sd"],
+        "smp-lengkap-3b": ["JENJANG:smp"],
+
+        // ---------------------------------------------------------------------
+        // 4. PAKET ALL-IN (Buka seluruh 24 mapel SD & SMP)
+        // ---------------------------------------------------------------------
+        "all-in-bgi99": ["ALL"]
+      },
+
+      // Dimatikan agar data contoh bawaan tidak ikut tampil
       showBuiltInSamples: false,
 
       // Estimasi waktu per 1 soal di mode Prediksi SAS (dalam menit)
       sasMinutesPerQuestion: 1.5
     };
 
-    // Contoh data bawaan (sudah mendukung format gambar, gambarSvg, gambarCaption)
-    const BUILT_IN_PACKAGES = [
-      {
-        id: "ipas-6-ganjil",
-        jenjang: "sd",
-        kelas: "Kelas 6",
-        mapel: "IPAS",
-        deskripsi: "Rangka & sistem gerak, energi listrik, serta penjelajahan antariksa dengan visual ringkas.",
-        lynkUrl: "https://lynk.id/buguruisma",
-        bab: []
-      }
-    ];
+    const BUILT_IN_PACKAGES = [];
 
     // =========================================================================
     // ZONA 2: MESIN APLIKASI MASTER (TIDAK PERLU DIUBAH SAAT MENAMBAH SOAL)
@@ -569,7 +657,7 @@
             fontScale: state.fontScale
           }));
         } catch (err) {
-          // Abaikan jika storage dibatasi
+          // Abaikan jika storage dibatasi iframe
         }
       }
 
@@ -585,9 +673,38 @@
         allPackages = Array.from(map.values());
       }
 
+      function getActiveAccessRules() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const token = (params.get("akses") || "").trim();
+          if (token && APP_CONFIG.accessMap && APP_CONFIG.accessMap[token]) {
+            const rule = APP_CONFIG.accessMap[token];
+            return Array.isArray(rule) ? rule : [rule];
+          }
+        } catch (err) {
+          // Abaikan jika URLSearchParams tidak tersedia
+        }
+        return Array.isArray(APP_CONFIG.unlockedIds) ? APP_CONFIG.unlockedIds : [];
+      }
+
       function isUnlocked(pkgId) {
-        if (!Array.isArray(APP_CONFIG.unlockedIds)) return true;
-        return APP_CONFIG.unlockedIds.includes("ALL") || APP_CONFIG.unlockedIds.includes(pkgId);
+        const rules = getActiveAccessRules();
+        if (rules.includes("ALL")) return true;
+        if (rules.includes(pkgId)) return true;
+
+        const pkg = getPkg(pkgId);
+        if (!pkg) return false;
+
+        return rules.some((r) => {
+          if (typeof r !== "string") return false;
+          if (r.startsWith("KELAS:")) {
+            return String(pkg.kelas || "").trim().toLowerCase() === r.slice(6).trim().toLowerCase();
+          }
+          if (r.startsWith("JENJANG:")) {
+            return String(pkg.jenjang || "").trim().toLowerCase() === r.slice(8).trim().toLowerCase();
+          }
+          return false;
+        });
       }
 
       function getPkg(id = state.pkgId) {
