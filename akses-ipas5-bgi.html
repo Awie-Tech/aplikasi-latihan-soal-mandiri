@@ -461,11 +461,11 @@
     // ZONA 1: PENGATURAN MASTER & BANK DATA BAWAAN (MUDAH DIEDIT)
     // =========================================================================
     const APP_CONFIG = {
-      appTitle: "APLIKASI LATIHAN SOAL MANDIRI JENJANG SD - SMP | BU GURU ISMA",
+      appTitle: "APLIKASI LATIHAN SOAL MANDIRI IPAS KELAS 6 | BU GURU ISMA",
       brandSubtitle: "Powered by Bu Guru Isma - Guru Sahabat Digital",
-      homeBadge: "Belajar Mandiri Lebih Terarah • Untuk SD & SMP",
-      homeHeadline: "Siap Hadapi Penilaian Harian & SAS",
-      homeTagline: "Dilengkapi ringkasan materi bergambar, latihan soal per bab dengan pembahasan detail, serta Prediksi SAS yang bisa diatur sesuai bab di sekolahmu.",
+      homeBadge: "Belajar Mandiri Lebih Terarah • IPAS Kelas 6",
+      homeHeadline: "Siap Hadapi Penilaian Harian & Prediksi SAS IPAS Kelas 6",
+      homeTagline: "Dilengkapi ringkasan materi 6 bab bergambar, latihan soal per bab dengan pembahasan detail, serta simulasi Prediksi SAS 40 soal yang bisa diatur sesuai bab di sekolahmu.",
       footerText: "© Bu Guru Isma - Guru Sahabat Digital • Hak Cipta Dilindungi untuk Pembeli Resmi Lynk.id",
 
       // Nama file logo di folder yang sama
@@ -1037,6 +1037,7 @@
 
       let progress = {
         readMateri: {},          // { "pkgId|babId|cardIdx": true }
+        lastMateriBabByPkg: {},  // { pkgId: babId }
         latihanStats: {},        // { "pkgId|babId": { answered: { qId: boolean } } }
         sasHistory: []           // [{ pkgId, date, score, total, correct, perBab }]
       };
@@ -1047,6 +1048,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed.progress) progress = Object.assign(progress, parsed.progress);
+            if (!progress.lastMateriBabByPkg) progress.lastMateriBabByPkg = {};
             if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
             if (typeof parsed.fontScale === "number") state.fontScale = parsed.fontScale;
           }
@@ -1541,7 +1543,9 @@
           return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Ringkasan materi belum tersedia.</div>`;
         }
         if (!state.materiBabId || !babs.some((b) => b.id === state.materiBabId)) {
-          state.materiBabId = babs[0].id;
+          const savedBabId = progress.lastMateriBabByPkg && progress.lastMateriBabByPkg[pkg.id];
+          const hasSavedBab = savedBabId && babs.some((b) => b.id === savedBabId);
+          state.materiBabId = hasSavedBab ? savedBabId : babs[0].id;
           state.materiCardIdx = 0;
         }
         const bab = babs.find((b) => b.id === state.materiBabId);
@@ -1550,12 +1554,12 @@
         const pct = cards.length > 0 ? Math.round((readCount / cards.length) * 100) : 0;
 
         return `
-          <!-- Selector Bab Horizontal -->
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
+          <!-- Selector Bab Flex-Wrap (Nyaman di Laptop/PC maupun HP) -->
+          <div class="flex flex-wrap gap-2 mb-4">
             ${babs.map((b) => {
               const active = b.id === bab.id;
               return `
-                <button onclick="Engine.selectMateriBab('${escapeAttr(b.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border transition" style="${active ? 'background:var(--primary);color:#FFFFFF;border-color:var(--primary);' : 'background:var(--surface);color:var(--text);border-color:var(--border);'}">
+                <button onclick="Engine.selectMateriBab('${escapeAttr(b.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition text-left" style="${active ? 'background:var(--primary);color:#FFFFFF;border-color:var(--primary);' : 'background:var(--surface);color:var(--text);border-color:var(--border);'}">
                   Bab ${b.nomor}: ${escapeHtml(b.judul)}
                 </button>
               `;
@@ -2161,7 +2165,9 @@
           state.pkgId = pkgId;
           state.tab = "latihan";
           state.activeBabId = null;
-          state.materiBabId = pkg.bab && pkg.bab[0] ? pkg.bab[0].id : null;
+          const savedBabId = progress.lastMateriBabByPkg && progress.lastMateriBabByPkg[pkgId];
+          const hasSavedBab = savedBabId && (pkg.bab || []).some((b) => b.id === savedBabId);
+          state.materiBabId = hasSavedBab ? savedBabId : (pkg.bab && pkg.bab[0] ? pkg.bab[0].id : null);
           state.materiCardIdx = 0;
           state.sasSelectedBabIds = (pkg.bab || []).filter((b) => b.sas && b.sas.length > 0).map((b) => b.id);
           state.sasActive = false;
@@ -2221,6 +2227,11 @@
         selectMateriBab(babId) {
           state.materiBabId = babId;
           state.materiCardIdx = 0;
+          if (state.pkgId) {
+            if (!progress.lastMateriBabByPkg) progress.lastMateriBabByPkg = {};
+            progress.lastMateriBabByPkg[state.pkgId] = babId;
+            saveProgress();
+          }
           render();
         },
         setMateriMode(mode) {
@@ -2253,6 +2264,11 @@
           state.tab = "materi";
           state.materiBabId = babId;
           state.materiCardIdx = 0;
+          if (state.pkgId) {
+            if (!progress.lastMateriBabByPkg) progress.lastMateriBabByPkg = {};
+            progress.lastMateriBabByPkg[state.pkgId] = babId;
+            saveProgress();
+          }
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
@@ -2404,6 +2420,7 @@
           Object.keys(progress.latihanStats).forEach((k) => {
             if (k.startsWith(pkgId + "|")) delete progress.latihanStats[k];
           });
+          if (progress.lastMateriBabByPkg) delete progress.lastMateriBabByPkg[pkgId];
           progress.sasHistory = progress.sasHistory.filter((h) => h.pkgId !== pkgId);
           saveProgress();
           showToast("Progres mapel berhasil direset.", "↻");
