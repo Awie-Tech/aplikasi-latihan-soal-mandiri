@@ -107,7 +107,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 3: Bagian Mata, Proses Melihat, dan Kesehatannya",
-    gambar: "img/bab1-bagian-mata.png",
+    gambar: "img/ipas5-bab1-bagian-mata.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi penampang anatomi mata manusia lengkap dengan label bagian kornea, iris, pupil, lensa mata, retina, dan saraf optik.",
     isi: `
@@ -219,7 +219,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 6: Bagian Telinga, Proses Mendengar, dan Kesehatannya",
-    gambar: "img/bab1-bagian-telinga.png",
+    gambar: "img/ipas5-bab1-bagian-telinga.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi penampang anatomi telinga manusia yang terbagi menjadi telinga luar, telinga tengah, dan telinga dalam beserta bagian-bagiannya.",
     isi: `
@@ -1068,7 +1068,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 5: Keseimbangan Ekosistem dan Upaya Pelestariannya",
-    gambar: "img/bab2-keseimbangan-ekosistem.png",
+    gambar: "img/ipas5-bab2-keseimbangan-ekosistem.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi perbandingan ekosistem yang seimbang dan lestari (hutan hijau, sungai jernih) dengan ekosistem yang rusak akibat pencemaran dan penebangan liar.",
     isi: `
@@ -1670,7 +1670,7 @@ window.EXTERNAL_PACKAGES.push({
       materi: [
   {
     judul: "Subbab 1: Sistem Pernapasan Manusia",
-    gambar: "img/bab3-sistem-pernapasan.png",
+    gambar: "img/ipas5-bab3-sistem-pernapasan.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi anatomi organ pernapasan manusia dari rongga hidung, faring, laring, trakea, bronkus, bronkiolus, paru-paru, hingga alveolus dan diafragma.",
     isi: `
@@ -1694,7 +1694,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 2: Sistem Pencernaan Manusia",
-    gambar: "img/bab3-sistem-pencernaan.png",
+    gambar: "img/ipas5-bab3-sistem-pencernaan.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi anatomi organ pencernaan manusia mulai dari mulut, kerongkongan, lambung, usus halus, usus besar, hingga anus.",
     isi: `
@@ -1863,7 +1863,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 5: Sistem Rangka dan Otot Manusia",
-    gambar: "img/bab3-rangka-otot.png",
+    gambar: "img/ipas5-bab3-rangka-otot.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi pembagian rangka manusia (tengkorak, badan, anggota gerak) beserta perbandingan otot lurik, otot polos, dan otot jantung.",
     isi: `
@@ -2840,7 +2840,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 5: Hemat Listrik, Keamanan, dan Teknologi Sehari-hari",
-    gambar: "img/bab4-teknologi-magnet-listrik.png",
+    gambar: "img/ipas5-bab4-teknologi-magnet-listrik.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi berbagai teknologi sehari-hari yang memadukan magnet dan listrik, seperti kereta maglev, bel listrik, pengeras suara, kipas angin, dan mobil listrik.",
     isi: `
@@ -3621,7 +3621,7 @@ window.EXTERNAL_PACKAGES.push({
   },
   {
     judul: "Subbab 4: Perubahan Permukaan Bumi akibat Faktor Alam",
-    gambar: "img/bab5-perubahan-alam.png",
+    gambar: "img/ipas5-bab5-perubahan-alam.png",
     gambarSvg: ``,
     gambarCaption: "Ilustrasi perubahan bentuk permukaan Bumi akibat faktor alam seperti letusan gunung berapi, gempa bumi, tanah longsor, dan abrasi pantai.",
     isi: `
