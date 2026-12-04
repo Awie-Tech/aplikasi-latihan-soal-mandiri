@@ -392,7 +392,7 @@
       </button>
       <button onclick="Engine.switchTab('sas')" data-nav="sas" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
         <span class="text-lg">🎯</span>
-        <span>Prediksi SAS</span>
+        <span>ASAS/ASAT</span>
       </button>
       <button onclick="Engine.switchTab('analisis')" data-nav="analisis" class="flex flex-col items-center justify-center gap-0.5 text-[11px] text-slate-500">
         <span class="text-lg">📊</span>
@@ -408,12 +408,12 @@
       <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-3" style="background: var(--highlight-bg); border: 1px solid var(--highlight-border);">🔒</div>
       <h3 id="lock-modal-title" class="text-lg font-extrabold mb-1">Paket Belum Terbuka</h3>
       <p id="lock-modal-desc" class="text-sm mb-4" style="color: var(--text-muted);">
-        Dapatkan akses lengkap Ringkasan Materi bergambar, Latihan per Bab, dan Simulasi Prediksi SAS untuk mapel ini di toko resmi kami.
+        Dapatkan akses lengkap Ringkasan Materi bergambar, Latihan per Bab, dan Simulasi Prediksi ASAS/ASAT untuk mapel ini di toko resmi kami.
       </p>
       <div class="card-alt p-3.5 text-xs space-y-1.5 mb-5" style="color: var(--text-muted);">
         <div>✅ Ringkasan materi terstruktur &amp; ramah mata</div>
         <div>✅ Pembahasan detail + Trik Menjawab &amp; Konsep Kunci</div>
-        <div>✅ Prediksi SAS dinamis sesuai bab yang diujikan di sekolah</div>
+        <div>✅ Prediksi ASAS/ASAT dinamis sesuai bab yang diujikan di sekolah</div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5">
         <a id="lock-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-3 text-center text-sm flex-1">
@@ -497,8 +497,8 @@
       appTitle: "APLIKASI LATIHAN SOAL MANDIRI JENJANG SD - SMP | BU GURU ISMA",
       brandSubtitle: "Powered by Bu Guru Isma - Guru Sahabat Digital",
       homeBadge: "Belajar Mandiri Lebih Terarah • Untuk SD & SMP",
-      homeHeadline: "Siap Hadapi Penilaian Harian & SAS",
-      homeTagline: "Dilengkapi ringkasan materi bergambar, latihan soal per bab dengan pembahasan detail, serta simulasi Prediksi SAS yang bisa diatur sesuai bab di sekolahmu.",
+      homeHeadline: "Siap Hadapi Penilaian Harian, ASAS & ASAT",
+      homeTagline: "Dilengkapi ringkasan materi bergambar, latihan soal per bab dengan pembahasan detail, serta simulasi Prediksi ASAS/ASAT yang bisa diatur sesuai bab di sekolahmu.",
       footerText: "© Bu Guru Isma - Guru Sahabat Digital • Hak Cipta Dilindungi untuk Pembeli Resmi Lynk.id",
 
       // Nama file logo di folder yang sama
@@ -581,7 +581,7 @@
       // Dimatikan agar data contoh bawaan tidak ikut tampil
       showBuiltInSamples: false,
 
-      // Estimasi waktu per 1 soal di mode Prediksi SAS (dalam menit)
+      // Estimasi waktu per 1 soal di mode Prediksi ASAS/ASAT (dalam menit)
       sasMinutesPerQuestion: 1.5
     };
 
@@ -608,7 +608,7 @@
         materiBabId: null,
         materiMode: "card",      // 'card' | 'all'
         materiCardIdx: 0,
-        // Prediksi SAS
+        // Prediksi ASAS/ASAT
         sasSelectedBabIds: [],
         sasActive: false,
         sasFinished: false,
@@ -914,7 +914,7 @@
                   ${escapeHtml(pkg.mapel)} <span class="font-semibold opacity-80">${escapeHtml(pkg.kelas)}</span>
                 </h3>
                 <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--text-muted);">
-                  ${escapeHtml(pkg.deskripsi || "Ringkasan materi, latihan per bab, dan simulasi Prediksi SAS.")}
+                  ${escapeHtml(pkg.deskripsi || "Ringkasan materi, latihan per bab, dan simulasi Prediksi ASAS/ASAT.")}
                 </p>
               </div>
               <div class="pt-3 border-t flex items-center justify-between text-xs font-semibold" style="border-color:var(--border);color:var(--text-muted);">
@@ -942,7 +942,7 @@
               <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
                 <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">📖 Materi Multi-Kartu + Visual</span>
                 <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">✍️ Pembahasan Detail + Trik</span>
-                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">🎯 Prediksi SAS Pilih Bab Sendiri</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">🎯 Prediksi ASAS/ASAT Pilih Bab Sendiri</span>
               </div>
             </div>
           </section>
@@ -976,7 +976,7 @@
         const tabs = [
           { id: "latihan", icon: "✍️", label: "Latihan Bab" },
           { id: "materi", icon: "📖", label: "Ringkasan Materi" },
-          { id: "sas", icon: "🎯", label: "Prediksi SAS" },
+          { id: "sas", icon: "🎯", label: "Prediksi ASAS/ASAT" },
           { id: "analisis", icon: "📊", label: "Analisis Belajar" }
         ];
 
@@ -1266,21 +1266,21 @@
       function renderSasTab(pkg) {
         const babs = (pkg.bab || []).filter((b) => b.sas && b.sas.length > 0);
         if (babs.length === 0) {
-          return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Bank soal Prediksi SAS untuk mapel ini sedang disiapkan.</div>`;
+          return `<div class="card p-8 text-center text-sm" style="color:var(--text-muted);">Bank soal Prediksi ASAS/ASAT untuk mapel ini sedang disiapkan.</div>`;
         }
 
         if (state.sasFinished && state.sasResult) {
           const res = state.sasResult;
           const badgeColor = res.score >= 80 ? "var(--success)" : res.score >= 60 ? "var(--accent-text)" : "var(--danger)";
           const msg = res.score >= 80
-            ? "Luar biasa! Kamu sudah sangat siap menghadapi SAS."
+            ? "Luar biasa! Kamu sudah sangat siap menghadapi ASAS/ASAT."
             : res.score >= 60
               ? "Bagus! Pelajari ulang bab yang nilainya masih di bawah 75."
               : "Tetap semangat! Buka kembali Ringkasan Materi pada bab yang masih lemah.";
 
           return `
             <div class="card p-6 text-center mb-5">
-              <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:var(--text-muted);">Hasil Simulasi Prediksi SAS</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:var(--text-muted);">Hasil Simulasi Prediksi ASAS/ASAT</div>
               <div class="text-5xl font-extrabold my-2" style="color:${badgeColor};">${res.score}</div>
               <div class="text-sm font-bold mb-1">Benar ${res.correct} dari ${res.total} Soal</div>
               <p class="text-xs sm:text-sm max-w-md mx-auto mb-5" style="color:var(--text-muted);">${msg}</p>
@@ -1446,7 +1446,7 @@
           <div class="card p-5 sm:p-6">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div>
-                <h3 class="text-base sm:text-lg font-extrabold mb-1">Atur Simulasi Prediksi SAS</h3>
+                <h3 class="text-base sm:text-lg font-extrabold mb-1">Atur Simulasi Prediksi ASAS/ASAT</h3>
                 <p class="text-xs sm:text-sm" style="color:var(--text-muted);">
                   Centang topik/bab yang diujikan di sekolahmu. Jumlah soal dan waktu ujian otomatis menyesuaikan pilihanmu.
                 </p>
@@ -1471,7 +1471,7 @@
                       </div>
                       <div>
                         <div class="text-xs sm:text-sm font-bold">Bab ${b.nomor}: ${escapeHtml(b.judul)}</div>
-                        <div class="text-[11px]" style="color:var(--text-muted);">${b.sas.length} soal prediksi SAS</div>
+                        <div class="text-[11px]" style="color:var(--text-muted);">${b.sas.length} soal prediksi ASAS/ASAT</div>
                       </div>
                     </div>
                   </label>
@@ -1491,7 +1491,7 @@
             </div>
 
             <button onclick="Engine.startSasExam()" ${totalQuestions === 0 ? "disabled" : ""} class="btn-primary w-full py-3.5 text-sm">
-              🎯 Mulai Simulasi Prediksi SAS (${totalQuestions} Soal)
+              🎯 Mulai Simulasi Prediksi ASAS/ASAT (${totalQuestions} Soal)
             </button>
           </div>
         `;
@@ -1556,7 +1556,7 @@
               <div class="text-2xl font-extrabold" style="color:var(--primary);">${triedBabs.length > 0 ? avgAcc + "%" : "-"}</div>
             </div>
             <div class="card p-4 text-center">
-              <div class="text-xs mb-1" style="color:var(--text-muted);">Simulasi SAS</div>
+              <div class="text-xs mb-1" style="color:var(--text-muted);">Simulasi ASAS/ASAT</div>
               <div class="text-2xl font-extrabold" style="color:var(--primary);">${pkgHistory.length}x</div>
             </div>
             <div class="card p-4 text-center col-span-2 sm:col-span-1">
@@ -1607,7 +1607,7 @@
 
           <div class="card p-5 mb-5">
             <div class="flex items-center justify-between mb-3">
-              <h4 class="text-sm font-extrabold">Riwayat Prediksi SAS</h4>
+              <h4 class="text-sm font-extrabold">Riwayat Prediksi ASAS/ASAT</h4>
               ${(triedBabs.length > 0 || pkgHistory.length > 0) ? `
                 <button onclick="Engine.resetPackageProgress('${escapeAttr(pkg.id)}')" class="text-xs font-bold" style="color:var(--danger);">
                   Reset Progres Mapel
@@ -1615,7 +1615,7 @@
               ` : ""}
             </div>
             ${pkgHistory.length === 0 ? `
-              <p class="text-xs" style="color:var(--text-muted);">Belum ada riwayat simulasi Prediksi SAS untuk mapel ini.</p>
+              <p class="text-xs" style="color:var(--text-muted);">Belum ada riwayat simulasi Prediksi ASAS/ASAT untuk mapel ini.</p>
             ` : `
               <div class="space-y-2">
                 ${pkgHistory.slice().reverse().slice(0, 6).map((h) => `
@@ -1769,7 +1769,7 @@
         },
         switchTab(tabId) {
           if (state.sasActive && tabId !== "sas") {
-            if (!confirm("Simulasi SAS sedang berlangsung. Yakin ingin keluar dari ujian?")) return;
+            if (!confirm("Simulasi ASAS/ASAT sedang berlangsung. Yakin ingin keluar dari ujian?")) return;
             stopSasTimer();
             state.sasActive = false;
           }
@@ -1864,7 +1864,7 @@
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
-        // Prediksi SAS
+        // Prediksi ASAS/ASAT
         toggleSasBab(babId) {
           if (state.sasSelectedBabIds.includes(babId)) {
             state.sasSelectedBabIds = state.sasSelectedBabIds.filter((id) => id !== babId);
@@ -1946,7 +1946,7 @@
           const unanswered = state.sasQuestions.length - Object.keys(state.sasAnswers).length;
           const msg = unanswered > 0
             ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengumpulkan sekarang?`
-            : "Yakin ingin mengumpulkan semua jawaban Prediksi SAS?";
+            : "Yakin ingin mengumpulkan semua jawaban Prediksi ASAS/ASAT?";
           if (!confirm(msg)) return;
           this.finishSasExam();
         },
@@ -2005,7 +2005,7 @@
           render();
         },
         resetPackageProgress(pkgId) {
-          if (!confirm("Reset semua progres latihan, materi terbaca, dan riwayat SAS untuk mapel ini?")) return;
+          if (!confirm("Reset semua progres latihan, materi terbaca, dan riwayat ASAS/ASAT untuk mapel ini?")) return;
           Object.keys(progress.readMateri).forEach((k) => {
             if (k.startsWith(pkgId + "|")) delete progress.readMateri[k];
           });
